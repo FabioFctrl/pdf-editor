@@ -12,13 +12,18 @@ firma disegnata a mano** a qualsiasi PDF, poi scarica il file modificato. Niente
 
 ## Funzioni
 
-- **Testo**: clicca in un punto della pagina e scrivi. Carattere (Arial, Helvetica, Times New Roman, Courier New,
-  Georgia, Verdana, Trebuchet MS), dimensione, grassetto, corsivo, sottolineato, MAIUSCOLO/minuscolo, colore.
-- **Firma**: disegnala con il mouse o con il dito, poi clicca dove posizionarla.
+- **Testo**: clicca in un punto della pagina e scrivi; Invio o Esc conferma, un clic su un testo esistente lo
+  modifica. Carattere (Helvetica/Arial, Times, Courier), dimensione in punti, grassetto, corsivo, sottolineato,
+  MAIUSCOLO/minuscolo, colore.
+- **Posizione esatta**: il testo finisce nel PDF scaricato dove stava a schermo, anche se ruotato, su pagine
+  ruotate e su pagine con l'area di ritaglio spostata.
+- **Firma**: disegnala con il mouse, la penna o il dito, poi clicca dove posizionarla.
 - **Simboli**: ✓ ✗ ○ ● □ ■ ◆ △ → ★ e altri, nel colore selezionato.
 - **Immagini**: inserisci qualsiasi immagine (PNG, JPG, …).
-- Ogni elemento si può **spostare**, **ridimensionare**, **ruotare** ed **eliminare** (passa sopra con il mouse per
-  vedere le maniglie).
+- Ogni elemento si può **spostare**, **ridimensionare**, **ruotare** ed **eliminare** (selezionalo per vedere le
+  maniglie).
+- **Annulla / ripeti** (Ctrl+Z, Ctrl+Y), **zoom** (pulsanti, *Adatta*, Ctrl+rotella), frecce per spostare
+  l'elemento selezionato (Maiusc per passi più lunghi), Canc per eliminarlo, Ctrl+S per scaricare.
 - **Scarica** salva un nuovo PDF chiamato `<originale>_modificato.pdf`.
 - Interfaccia in inglese e italiano: inglese all'indirizzo principale, italiano su `/it/` o con `?lang=it`.
 
@@ -45,12 +50,15 @@ solo per scaricare le librerie all'apertura.
 
 - Il testo viene scritto con i 14 caratteri standard del PDF, che coprono solo i caratteri dell'Europa occidentale
   (Windows-1252, quindi lettere accentate italiane comprese). Caratteri fuori da questo insieme (emoji, greco,
-  cirillico, ✓ scritto come testo) non si possono salvare come testo: per segni come ✓ usa lo strumento **Simbolo**.
-- I caratteri diversi da Times/Georgia e Courier vengono salvati come Helvetica; il sottolineato si vede durante la
-  modifica ma non viene scritto nel PDF.
+  cirillico, ✓ scritto come testo) non si possono salvare come testo: allo scaricamento diventano "?" e un
+  messaggio li elenca. Per segni come ✓ usa lo strumento **Simbolo**.
+- Per lo stesso motivo vengono offerte solo tre famiglie di caratteri: con altri font il testo verrebbe sostituito
+  allo scaricamento e cambierebbe larghezza.
+- Una sola riga per ogni casella di testo.
 - Gli elementi aggiunti vengono disegnati sopra la pagina: il testo già presente nel PDF non si può modificare né
   cancellare.
-- Per disegnare la firma vanno bene mouse e dito; per spostare e ridimensionare serve il mouse.
+- Spostamento, ridimensionamento e rotazione sono stati provati con il mouse; il tocco usa gli stessi eventi ma non
+  è stato provato su telefoni o tablet.
 
 ## Licenza
 

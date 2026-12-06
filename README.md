@@ -12,12 +12,16 @@ signature** to any PDF, then download the edited file. Nothing is uploaded anywh
 
 ## Features
 
-- **Text**: click anywhere on a page and type. Font (Arial, Helvetica, Times New Roman, Courier New, Georgia,
-  Verdana, Trebuchet MS), size, bold, italic, underline, UPPER/lower case, colour.
-- **Signature**: draw it with the mouse or a finger, then click where to place it.
+- **Text**: click anywhere on a page and type; Enter or Esc confirms, a click on existing text edits it.
+  Font (Helvetica/Arial, Times, Courier), size in points, bold, italic, underline, UPPER/lower case, colour.
+- **Exact placement**: text lands in the downloaded PDF where it was on screen, including rotated text, rotated
+  pages and pages with a shifted crop box.
+- **Signature**: draw it with the mouse, a pen or a finger, then click where to place it.
 - **Symbols**: ✓ ✗ ○ ● □ ■ ◆ △ → ★ and more, in the selected colour.
 - **Images**: insert any image (PNG, JPG, …).
-- Every item can be **moved**, **resized**, **rotated** and **removed** (hover over it to see the handles).
+- Every item can be **moved**, **resized**, **rotated** and **removed** (select it to see the handles).
+- **Undo / redo** (Ctrl+Z, Ctrl+Y), **zoom** (buttons, *Fit*, Ctrl+mouse wheel), arrow keys to nudge the selected
+  item (Shift for bigger steps), Delete to remove it, Ctrl+S to download.
 - **Download** saves a new PDF named `<original>_edited.pdf`.
 - English and Italian interface: English by default, Italian at `/it/` or with `?lang=it`.
 
@@ -43,11 +47,13 @@ Download `index.html` and open it in a browser (Chrome, Edge, Firefox). No insta
 
 - Text is written with the 14 standard PDF fonts, which only cover Western European characters
   (Windows-1252). Characters outside that set (e.g. emoji, Greek, Cyrillic, ✓ typed as text) cannot be saved as
-  text: use the **Symbol** tool for marks like ✓.
-- Fonts other than Times/Georgia and Courier are saved as Helvetica; underline is shown while editing but is not
-  written to the PDF.
+  text: on download they become "?" and a message lists them. Use the **Symbol** tool for marks like ✓.
+- For the same reason only three font families are offered: other fonts would be replaced on download and the
+  text would change width.
+- One line per text box.
 - Added items are drawn on top of the page; existing PDF text cannot be edited or removed.
-- Mouse and single-finger touch only for drawing; dragging and resizing need a mouse.
+- Moving, resizing and rotating were tested with a mouse; touch uses the same pointer events but has not been
+  tested on phones or tablets.
 
 ## License
 

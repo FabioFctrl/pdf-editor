@@ -8,84 +8,116 @@
 <!-- Tabler icon font: the ti ti-* icons used in the toolbar -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css">
 <style>
-/* Colour tokens. The page was first written for a host that supplied these
-   variables; defining them here makes it work as a standalone page. */
 :root{
-  --color-background-primary:#fff;--color-background-secondary:#f7f7f5;--color-background-tertiary:#f0f0f0;
-  --color-background-info:#eef4fc;--color-border-tertiary:#e3e3e0;--color-border-secondary:#cfcfca;
-  --color-text-primary:#1f1f1d;--color-text-secondary:#6b6b66;--border-radius-md:8px;--border-radius-lg:12px;
+  --bg0:#ecebe8;--bg1:#fff;--bg2:#f7f7f5;--bg3:#efeee9;
+  --bd1:#dcdad3;--bd2:#c9c6bd;
+  --tx1:#24231f;--tx2:#6b6a63;
+  --acc:#534ab7;--acc-d:#3c3489;--acc-l:#eeedfe;--red:#e24b4a;
+  --r:8px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--color-background-tertiary);height:100vh;overflow:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg0);height:100vh;overflow:hidden;color:var(--tx1)}
+button{font-family:inherit}
+
+/* Start screen */
 .uscr{height:100vh;display:flex;align-items:center;justify-content:center}
-.ubox{background:var(--color-background-primary);border-radius:16px;border:0.5px solid var(--color-border-tertiary);padding:40px 48px;text-align:center;max-width:400px;width:90%}
-.ubox.over{background:var(--color-background-info);border:2px dashed #378add}
-.ubox h2{font-size:18px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px}
-.ubox p{color:var(--color-text-secondary);font-size:13px;line-height:1.6;margin-bottom:24px}
+.ubox{background:var(--bg1);border-radius:16px;border:1px solid var(--bd1);padding:40px 48px;text-align:center;max-width:420px;width:90%;transition:.15s}
+.ubox.over{background:var(--acc-l);border:2px dashed var(--acc)}
+.ubox h2{font-size:18px;font-weight:600;margin-bottom:6px}
+.ubox p{color:var(--tx2);font-size:13px;line-height:1.6;margin-bottom:24px}
 .ubox .priv{font-size:11px;margin:16px 0 0}
-.ubtn{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:8px 18px;font-size:13px;font-weight:500;cursor:pointer;color:var(--color-text-primary);transition:.15s}
-.ubtn:hover{background:var(--color-background-secondary)}
-.ubtn.pri{background:#534ab7;color:#fff;border-color:#534ab7}
-.ubtn.pri:hover{background:#3c3489}
-.lang{position:fixed;top:12px;right:14px;font-size:12px;color:var(--color-text-secondary)}
-.lang a{color:#534ab7;text-decoration:none;margin-left:6px}
-.lang a.cur{color:var(--color-text-primary);font-weight:600;pointer-events:none}
+.ubtn{background:var(--bg1);border:1px solid var(--bd2);border-radius:var(--r);padding:8px 18px;font-size:13px;font-weight:500;cursor:pointer;color:var(--tx1);transition:.15s;display:inline-flex;align-items:center;gap:6px}
+.ubtn:hover{background:var(--bg2)}
+.ubtn.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+.ubtn.pri:hover{background:var(--acc-d)}
+.lang{position:fixed;top:12px;right:14px;font-size:12px;color:var(--tx2)}
+.lang a{color:var(--acc);text-decoration:none;margin-left:6px}
+.lang a.cur{color:var(--tx1);font-weight:600;pointer-events:none}
+
 /* Main toolbar */
-.tbar{height:50px;background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;padding:0 12px;gap:4px;flex-shrink:0;overflow-x:auto;scrollbar-width:none}
+.tbar{height:50px;background:var(--bg1);border-bottom:1px solid var(--bd1);display:flex;align-items:center;padding:0 12px;gap:4px;flex-shrink:0;overflow-x:auto;scrollbar-width:none}
 .tbar::-webkit-scrollbar{display:none}
-.tname{font-size:11px;font-weight:500;color:var(--color-text-secondary);max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:0}
-.tsep{width:0.5px;height:22px;background:var(--color-border-tertiary);margin:0 2px;flex-shrink:0}
-.tbtn{display:flex;align-items:center;gap:4px;padding:5px 9px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);font-size:11px;font-weight:500;cursor:pointer;color:var(--color-text-secondary);transition:.15s;white-space:nowrap;flex-shrink:0}
-.tbtn:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
-.tbtn.on{border-color:#534ab7;color:#534ab7;background:#eeedfe}
-.csw{width:17px;height:17px;border-radius:50%;cursor:pointer;border:2px solid transparent;flex-shrink:0;transition:.1s}
+.tname{font-size:11px;font-weight:500;color:var(--tx2);max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:0}
+.tsep{width:1px;height:22px;background:var(--bd1);margin:0 4px;flex-shrink:0}
+.tbtn{display:flex;align-items:center;gap:4px;height:30px;padding:0 9px;border-radius:var(--r);border:1px solid var(--bd2);background:var(--bg1);font-size:11px;font-weight:500;cursor:pointer;color:var(--tx2);transition:.12s;white-space:nowrap;flex-shrink:0}
+.tbtn:hover:not(:disabled){background:var(--bg2);color:var(--tx1)}
+.tbtn:disabled{opacity:.4;cursor:default}
+.tbtn.on{border-color:var(--acc);color:var(--acc);background:var(--acc-l)}
+.tbtn.ico{padding:0 7px}
+.tbtn i{font-size:15px}
+.zlbl{font-size:11px;color:var(--tx2);min-width:40px;text-align:center;flex-shrink:0;font-variant-numeric:tabular-nums}
+/* Narrow windows: tool buttons show only their icon (the tooltip keeps the name) and
+   Download stays pinned to the right edge even if the bar still has to scroll. */
+.dlbtn{font-size:12px;padding:6px 14px;white-space:nowrap;flex-shrink:0;position:sticky;right:0;box-shadow:-10px 0 8px var(--bg1)}
+@media (max-width:1180px){.tbtn .lbl{display:none}.tbtn{padding:0 7px}.tname{max-width:80px}}
+.csw{width:17px;height:17px;border-radius:50%;cursor:pointer;border:2px solid transparent;flex-shrink:0;transition:transform .1s;outline:1px solid rgba(0,0,0,.08)}
 .csw:hover{transform:scale(1.2)}
-.csw.sel{border-color:var(--color-text-primary)!important}
-/* Format bar */
-#fmt-bar{height:36px;background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;padding:0 12px;gap:4px;flex-shrink:0;overflow-x:auto;scrollbar-width:none}
+.csw.sel{border-color:var(--bg1);outline:2px solid var(--tx1)}
+
+/* Text format bar */
+#fmt-bar{height:38px;background:var(--bg2);border-bottom:1px solid var(--bd1);display:flex;align-items:center;padding:0 12px;gap:4px;flex-shrink:0;overflow-x:auto;scrollbar-width:none}
 #fmt-bar::-webkit-scrollbar{display:none}
-.fmt-sel{height:24px;border:0.5px solid var(--color-border-secondary);border-radius:6px;font-size:11px;padding:0 6px;background:var(--color-background-primary);color:var(--color-text-primary);cursor:pointer;max-width:136px;flex-shrink:0}
-.fmtb{height:24px;min-width:24px;padding:0 6px;border:0.5px solid var(--color-border-secondary);border-radius:6px;background:var(--color-background-primary);font-size:12px;cursor:pointer;color:var(--color-text-primary);transition:.15s;flex-shrink:0;user-select:none}
-.fmtb:hover{background:var(--color-background-tertiary)}
-.fmtb.on{background:#eeedfe;border-color:#534ab7;color:#534ab7}
-.fs-inp{width:36px;height:24px;border:0.5px solid var(--color-border-secondary);border-radius:6px;font-size:11px;text-align:center;padding:0 2px;background:var(--color-background-primary);color:var(--color-text-primary);flex-shrink:0}
-.fs-inp::-webkit-inner-spin-button,.fs-inp::-webkit-outer-spin-button{opacity:0;pointer-events:none}
-/* PDF area */
-.parea{flex:1;overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:20px;gap:16px}
-.pg{position:relative;box-shadow:0 2px 12px rgba(0,0,0,.15)}
-.pg canvas{display:block}
-.al{position:absolute;inset:0;pointer-events:all}
-.aw{position:absolute;pointer-events:all}
-.aw .xb{position:absolute;top:-7px;right:-7px;width:16px;height:16px;border-radius:8px;background:#e24b4a;color:#fff;border:none;cursor:pointer;font-size:13px;line-height:16px;text-align:center;padding:0;opacity:0;transition:opacity .15s;z-index:10}
-.aw:hover .xb{opacity:1}
-.aw .rh{position:absolute;bottom:-4px;right:-4px;width:12px;height:12px;background:#534ab7;border-radius:2px;cursor:se-resize;z-index:5;opacity:0;transition:opacity .15s}
-.aw:hover .rh{opacity:1}
-.aw .dh{position:absolute;left:-16px;top:0;height:100%;min-height:20px;width:14px;display:flex;align-items:center;justify-content:center;cursor:move;opacity:0;transition:opacity .15s;color:#aaa;font-size:11px;user-select:none}
-.aw:hover .dh{opacity:1}
-.aw .roth{position:absolute;width:13px;height:13px;border-radius:50%;background:#534ab7;cursor:grab;top:-28px;left:calc(50% - 6px);z-index:5;opacity:0;transition:opacity .15s}
-.aw .roth::after{content:'';position:absolute;width:1.5px;height:17px;background:#534ab7;left:5px;top:12px}
-.aw:hover .roth{opacity:1}
-/* Text-annotation input. Named "tin", not "ti": "ti" is the Tabler icon class,
-   and sharing it made these styles apply to every icon on the page. */
-.tin{background:transparent;border:none;outline:none;padding:0 2px;min-width:60px;caret-color:#534ab7}
-.tin:focus,.tin.e{border-bottom:1.5px solid #534ab7}
+.fmt-sel{height:26px;border:1px solid var(--bd2);border-radius:6px;font-size:11px;padding:0 6px;background:var(--bg1);color:var(--tx1);cursor:pointer;flex-shrink:0}
+.fmtb{height:26px;min-width:26px;padding:0 6px;border:1px solid var(--bd2);border-radius:6px;background:var(--bg1);font-size:12px;cursor:pointer;color:var(--tx1);transition:.12s;flex-shrink:0;user-select:none}
+.fmtb:hover{background:var(--bg3)}
+.fmtb.on{background:var(--acc-l);border-color:var(--acc);color:var(--acc)}
+.fs-inp{width:44px;height:26px;border:1px solid var(--bd2);border-radius:6px;font-size:11px;text-align:center;padding:0 2px;background:var(--bg1);color:var(--tx1);flex-shrink:0}
+.fs-unit{font-size:10px;color:var(--tx2);margin-left:-2px;flex-shrink:0}
+.fmt-note{font-size:11px;color:var(--tx2);margin-left:auto;padding-left:12px;white-space:nowrap}
+
+/* Page area. Centred with margin:auto rather than align-items:center: at high
+   zoom a wider-than-window page stays scrollable on its left side too. */
+.parea{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:flex-start;padding:24px;gap:18px}
+.parea .pg{margin:0 auto}
+.parea.placing .pg{cursor:crosshair}
+.pg{position:relative;flex-shrink:0;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.15);cursor:text;user-select:none}
+.pg canvas{display:block;position:absolute;inset:0}
+.pg .pnum{position:absolute;bottom:-17px;right:0;font-size:10px;color:var(--tx2)}
+.al{position:absolute;inset:0}
+
+/* Annotations */
+.aw{position:absolute;touch-action:none;cursor:move}
+.aw.sel{outline:1px dashed var(--acc);outline-offset:2px}
+.aw.editing{outline:1.5px solid var(--acc);outline-offset:2px;cursor:text}
+.aw img{display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
+/* Text box. Not named "ti": that is the Tabler icon class. The underline offset and
+   thickness are fixed so they match the line buildPdf() draws in the PDF. */
+.tx{display:block;white-space:pre;line-height:1.2;padding:0;min-width:1ch;outline:none;caret-color:var(--acc);text-underline-offset:0.08em;text-decoration-thickness:0.06em;text-decoration-skip-ink:none}
+.aw.editing .tx{cursor:text;user-select:text}
+.tx:empty::before{content:attr(data-ph);color:#a5a39c;font-style:italic;font-weight:normal}
+.hd{position:absolute;opacity:0;pointer-events:none;transition:opacity .12s;z-index:5}
+.aw:hover .hd,.aw.sel .hd{opacity:1;pointer-events:auto}
+.aw.editing .hd.roth,.aw.editing .hd.rh{opacity:0;pointer-events:none}
+.xb{top:-22px;right:-22px;width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;border:none;cursor:pointer;font-size:14px;line-height:18px;text-align:center;padding:0}
+.rh{bottom:-6px;right:-6px;width:11px;height:11px;background:var(--acc);border:1.5px solid #fff;border-radius:3px;cursor:nwse-resize}
+.roth{width:13px;height:13px;border-radius:50%;background:var(--acc);border:1.5px solid #fff;cursor:grab;top:-26px;left:calc(50% - 6.5px)}
+.roth::after{content:'';position:absolute;width:1.5px;height:12px;background:var(--acc);left:4.25px;top:11px}
+
+/* Hidden measurer: the same engine that draws the text box gives its width and baseline */
+#measurer{position:absolute;left:-99999px;top:0;visibility:hidden;white-space:pre;line-height:1.2;padding:0}
+#measurer .probe{display:inline-block;width:0;height:0}
+
 /* Modals */
-.mbg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:200;min-height:400px}
-.mbox{background:var(--color-background-primary);border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-tertiary);padding:22px;width:90%}
-.mbox h3{font-size:16px;font-weight:500;color:var(--color-text-primary);margin-bottom:3px}
-.mhint{color:var(--color-text-secondary);font-size:12px;margin-bottom:14px}
+.mbg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:200}
+.mbox{background:var(--bg1);border-radius:12px;border:1px solid var(--bd1);padding:22px;width:90%}
+.mbox h3{font-size:16px;font-weight:600;margin-bottom:3px}
+.mhint{color:var(--tx2);font-size:12px;margin-bottom:14px}
 .mfoot{display:flex;gap:6px;justify-content:flex-end;margin-top:14px}
-#sc{width:100%;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);cursor:crosshair;background:var(--color-background-secondary);touch-action:none;display:block}
+#sc{width:100%;height:140px;border:1px solid var(--bd2);border-radius:var(--r);cursor:crosshair;background:var(--bg2);touch-action:none;display:block}
+
 /* Symbol panel */
-#sym-panel{display:none;position:fixed;background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,.18);padding:8px;z-index:300;width:222px}
+#sym-panel{display:none;position:fixed;background:var(--bg1);border:1px solid var(--bd2);border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,.18);padding:8px;z-index:300;width:232px}
 .sym-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-.sbtn{border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);cursor:pointer;font-size:22px;padding:7px 4px;text-align:center;transition:.15s;line-height:1}
-.sbtn:hover{background:var(--color-background-secondary);border-color:#534ab7;transform:scale(1.1)}
-/* Place hint */
+.sbtn{border:1px solid var(--bd2);border-radius:var(--r);background:var(--bg1);cursor:pointer;font-size:20px;padding:6px 2px;text-align:center;transition:.12s;line-height:1}
+.sbtn:hover{background:var(--bg2);border-color:var(--acc);transform:scale(1.08)}
+
+/* Place hint, toast, spinner */
 .ph{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#2c2c2a;color:#f1efe8;padding:8px 18px;border-radius:100px;font-size:12px;z-index:100;display:flex;align-items:center;gap:10px;white-space:nowrap}
-.ph button{background:rgba(255,255,255,.12);border:0.5px solid rgba(255,255,255,.3);color:#f1efe8;border-radius:100px;padding:3px 12px;cursor:pointer;font-size:11px}
-#spinner{position:fixed;inset:0;background:rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;z-index:999}
-.sp{width:30px;height:30px;border:2.5px solid #d3d1c7;border-top-color:#534ab7;border-radius:50%;animation:rot .7s linear infinite}
+.ph button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#f1efe8;border-radius:100px;padding:3px 12px;cursor:pointer;font-size:11px}
+#toast{position:fixed;top:96px;left:50%;transform:translateX(-50%);background:#2c2c2a;color:#f1efe8;padding:8px 16px;border-radius:8px;font-size:12px;z-index:400;opacity:0;transition:opacity .2s;pointer-events:none;max-width:80vw;text-align:center}
+#toast.show{opacity:1}
+#spinner{position:fixed;inset:0;background:rgba(255,255,255,.75);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;z-index:999}
+.sp{width:30px;height:30px;border:2.5px solid #d3d1c7;border-top-color:var(--acc);border-radius:50%;animation:rot .7s linear infinite}
 @keyframes rot{to{transform:rotate(360deg)}}
 </style>
 </head>
@@ -94,130 +126,155 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 <div id="us" class="uscr">
   <div class="lang"><a href="?lang=en" data-l="en">English</a><a href="?lang=it" data-l="it">Italiano</a></div>
   <div class="ubox" id="dz">
-    <i class="ti ti-file-text" style="font-size:42px;color:#534ab7;margin-bottom:12px;display:inline-block" aria-hidden="true"></i>
+    <i class="ti ti-file-text" style="font-size:42px;color:var(--acc);display:block;margin-bottom:12px" aria-hidden="true"></i>
     <h2 data-t="appTitle"></h2>
     <p data-t="intro"></p>
-    <button class="ubtn pri" onclick="document.getElementById('fi').click()">
-      <i class="ti ti-upload" aria-hidden="true"></i> <span data-t="choose"></span>
-    </button>
+    <button class="ubtn pri" onclick="pickPdf()"><i class="ti ti-upload" aria-hidden="true"></i> <span data-t="choose"></span></button>
     <p class="priv" data-t="privacy"></p>
-    <input type="file" id="fi" accept=".pdf" style="display:none">
-    <input type="file" id="ii" accept="image/*" style="display:none">
   </div>
 </div>
+<input type="file" id="fi" accept=".pdf,application/pdf" hidden>
+<input type="file" id="ii" accept="image/*" hidden>
 
 <div id="es" style="display:none;flex-direction:column;height:100vh;overflow:hidden">
 
-  <!-- Main toolbar -->
   <div class="tbar">
-    <i class="ti ti-file" style="font-size:14px;color:var(--color-text-secondary);flex-shrink:0" aria-hidden="true"></i>
+    <i class="ti ti-file" style="font-size:14px;color:var(--tx2);flex-shrink:0" aria-hidden="true"></i>
     <span class="tname" id="fn">—</span>
-    <button class="tbtn" onclick="newPDF()" data-t-title="newTitle"><i class="ti ti-folder-open" aria-hidden="true"></i> <span data-t="new"></span></button>
+    <button class="tbtn" onclick="pickPdf()" data-t-title="openTitle"><i class="ti ti-folder-open" aria-hidden="true"></i> <span class="lbl" data-t="open"></span></button>
     <div class="tsep"></div>
-    <button class="tbtn on" id="bt" onclick="setMode('text')"><i class="ti ti-cursor-text" aria-hidden="true"></i> <span data-t="text"></span></button>
-    <button class="tbtn" id="bs" onclick="openSig()"><i class="ti ti-signature" aria-hidden="true"></i> <span data-t="signature"></span></button>
-    <button class="tbtn" id="bsym" onclick="toggleSymPanel()"><i class="ti ti-triangle-square-circle" aria-hidden="true"></i> <span data-t="symbol"></span></button>
-    <button class="tbtn" id="bi" onclick="document.getElementById('ii').click()"><i class="ti ti-photo" aria-hidden="true"></i> <span data-t="image"></span></button>
+    <button class="tbtn ico" id="bundo" onclick="undo()" data-t-title="undo" disabled><i class="ti ti-arrow-back-up" aria-hidden="true"></i></button>
+    <button class="tbtn ico" id="bredo" onclick="redo()" data-t-title="redo" disabled><i class="ti ti-arrow-forward-up" aria-hidden="true"></i></button>
     <div class="tsep"></div>
-    <div style="display:flex;align-items:center;gap:3px;flex-shrink:0">
-      <div class="csw sel" data-c="#1e1b4b" style="background:#1e1b4b" onclick="setColor('#1e1b4b')"></div>
-      <div class="csw" data-c="#888780" style="background:#888780" onclick="setColor('#888780')"></div>
-      <div class="csw" data-c="#e24b4a" style="background:#e24b4a" onclick="setColor('#e24b4a')"></div>
-      <div class="csw" data-c="#378add" style="background:#378add" onclick="setColor('#378add')"></div>
-      <div class="csw" data-c="#1d9e75" style="background:#1d9e75" onclick="setColor('#1d9e75')"></div>
-      <div class="csw" data-c="#534ab7" style="background:#534ab7" onclick="setColor('#534ab7')"></div>
-      <input type="color" id="cpick" value="#1e1b4b" oninput="setColor(this.value)" style="width:20px;height:20px;border:0.5px solid var(--color-border-secondary);border-radius:4px;cursor:pointer;padding:1px;background:transparent;flex-shrink:0">
-    </div>
+    <button class="tbtn on" id="bt" onclick="setMode('text')" data-t-title="textTitle"><i class="ti ti-cursor-text" aria-hidden="true"></i> <span class="lbl" data-t="text"></span></button>
+    <button class="tbtn" id="bs" onclick="openSig()" data-t-title="signature"><i class="ti ti-signature" aria-hidden="true"></i> <span class="lbl" data-t="signature"></span></button>
+    <button class="tbtn" id="bsym" onclick="toggleSymPanel()" data-t-title="symbol"><i class="ti ti-triangle-square-circle" aria-hidden="true"></i> <span class="lbl" data-t="symbol"></span></button>
+    <button class="tbtn" id="bi" onclick="document.getElementById('ii').click()" data-t-title="image"><i class="ti ti-photo" aria-hidden="true"></i> <span class="lbl" data-t="image"></span></button>
     <div class="tsep"></div>
-    <button class="ubtn pri" onclick="dl()" style="font-size:11px;padding:6px 12px;white-space:nowrap;flex-shrink:0">
+    <div style="display:flex;align-items:center;gap:4px;flex-shrink:0" id="swatches"></div>
+    <input type="color" id="cpick" value="#1e1b4b" oninput="setColor(this.value)" data-t-title="moreColour" style="width:22px;height:22px;border:1px solid var(--bd2);border-radius:4px;cursor:pointer;padding:1px;background:transparent;flex-shrink:0;margin-left:2px">
+    <div class="tsep"></div>
+    <button class="tbtn ico" onclick="stepZoom(-1)" data-t-title="zoomOut"><i class="ti ti-zoom-out" aria-hidden="true"></i></button>
+    <span class="zlbl" id="zlbl">150%</span>
+    <button class="tbtn ico" onclick="stepZoom(1)" data-t-title="zoomIn"><i class="ti ti-zoom-in" aria-hidden="true"></i></button>
+    <button class="tbtn" onclick="fitWidth()" data-t-title="fitTitle"><span data-t="fit"></span></button>
+    <div style="flex:1;min-width:8px"></div>
+    <button class="ubtn pri dlbtn" onclick="dl()" data-t-title="downloadTitle">
       <i class="ti ti-download" aria-hidden="true"></i> <span data-t="download"></span>
     </button>
   </div>
 
-  <!-- Text formatting bar (visible in text mode) -->
-  <div id="fmt-bar" style="display:none" onmousedown="fmtMousedown(event)">
-    <select id="fam-sel" class="fmt-sel" onchange="fmtChange()">
-      <option value="Arial,Helvetica,sans-serif">Arial</option>
-      <option value="Helvetica,Arial,sans-serif">Helvetica</option>
-      <option value="'Times New Roman',Times,serif">Times New Roman</option>
-      <option value="'Courier New',Courier,monospace">Courier New</option>
-      <option value="Georgia,serif">Georgia</option>
-      <option value="Verdana,Geneva,sans-serif">Verdana</option>
-      <option value="'Trebuchet MS',sans-serif">Trebuchet MS</option>
+  <div id="fmt-bar">
+    <select id="fam-sel" class="fmt-sel" onchange="applyFmt({font:this.value})" data-t-title="font">
+      <option value="sans">Helvetica / Arial</option>
+      <option value="serif">Times</option>
+      <option value="mono">Courier</option>
     </select>
     <div class="tsep"></div>
-    <button class="fmtb" onclick="chgFs(-2)" data-t-title="smaller">−</button>
-    <input type="number" id="fs-inp" min="6" max="96" value="18" class="fs-inp" onchange="setFs(+this.value)" data-t-title="size">
-    <button class="fmtb" onclick="chgFs(2)" data-t-title="bigger">+</button>
+    <button class="fmtb" onclick="chgSize(-1)" data-t-title="smaller">−</button>
+    <input type="number" id="fs-inp" min="4" max="144" step="0.5" value="12" class="fs-inp" onchange="setSize(+this.value)" data-t-title="size">
+    <span class="fs-unit">pt</span>
+    <button class="fmtb" onclick="chgSize(1)" data-t-title="bigger">+</button>
     <div class="tsep"></div>
-    <button class="fmtb" id="fmtb-b" onclick="toggleFmt('bold')" data-t-title="bold"><b>B</b></button>
-    <button class="fmtb" id="fmtb-i" onclick="toggleFmt('italic')" data-t-title="italic"><em>I</em></button>
-    <button class="fmtb" id="fmtb-u" onclick="toggleFmt('underline')" data-t-title="underline"><span style="text-decoration:underline">U</span></button>
+    <button class="fmtb" id="fmtb-bold" onclick="toggleFmt('bold')" data-t-title="bold"><b>B</b></button>
+    <button class="fmtb" id="fmtb-italic" onclick="toggleFmt('italic')" data-t-title="italic"><em>I</em></button>
+    <button class="fmtb" id="fmtb-underline" onclick="toggleFmt('underline')" data-t-title="underline"><span style="text-decoration:underline">U</span></button>
     <div class="tsep"></div>
     <button class="fmtb" onclick="applyCase('upper')" data-t-title="upper" style="font-size:10px;letter-spacing:.5px;font-weight:600">AA</button>
     <button class="fmtb" onclick="applyCase('lower')" data-t-title="lower" style="font-size:10px">aa</button>
+    <span class="fmt-note" id="fmt-note" data-t="noteIdle"></span>
   </div>
 
   <div class="parea" id="pa"></div>
 </div>
 
-<!-- Signature modal -->
 <div class="mbg" id="sig-modal" style="display:none">
-  <div class="mbox" style="max-width:500px">
+  <div class="mbox" style="max-width:520px">
     <h3 data-t="sigTitle"></h3>
     <p class="mhint" data-t="sigHint"></p>
-    <canvas id="sc" width="456" height="120"></canvas>
+    <canvas id="sc"></canvas>
     <div class="mfoot">
-      <button class="ubtn" onclick="sctx.clearRect(0,0,456,120)" data-t="clear"></button>
-      <button class="ubtn" onclick="document.getElementById('sig-modal').style.display='none'" data-t="cancel"></button>
+      <button class="ubtn" onclick="clearSig()" data-t="clear"></button>
+      <button class="ubtn" onclick="closeSig()" data-t="cancel"></button>
       <button class="ubtn pri" onclick="okSig()" data-t="useSig"></button>
     </div>
   </div>
 </div>
 
-<!-- Symbol panel -->
-<div id="sym-panel">
-  <div class="sym-grid" id="sym-grid"></div>
-</div>
+<div id="sym-panel"><div class="sym-grid" id="sym-grid"></div></div>
 
-<!-- Place hint -->
 <div class="ph" id="ph" style="display:none">
   <i class="ti" id="ph-icon" aria-hidden="true"></i>
   <span id="ph-txt"></span>
-  <button onclick="placing=false;setMode('text')" data-t="cancel"></button>
+  <button onclick="setMode('text')" data-t="cancelEsc"></button>
 </div>
+
+<div id="toast"></div>
+<div id="measurer"><span class="mt"></span><span class="probe"></span></div>
 
 <div id="spinner" style="display:none">
   <div class="sp"></div>
-  <span style="font-size:13px;color:var(--color-text-secondary)" data-t="working"></span>
+  <span style="font-size:13px;color:var(--tx2)" data-t="working"></span>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script>
-// ── LANGUAGE ────────────────────────────────────────────────────
+/* PDF Editor: a single HTML page that runs in the browser (it needs a connection
+   to load the libraries from the CDNs). Open a PDF, add text, signatures, symbols
+   and images, then download an edited copy. The PDF never leaves the browser.
+   - PDF.js renders the pages on screen; pdf-lib writes the output PDF.
+   - Text is written with the 14 standard PDF fonts (Helvetica, Times, Courier), so
+     the editor only offers fonts with the same metrics (Arial ≈ Helvetica,
+     Times New Roman ≈ Times, Courier New ≈ Courier). With any other font the width
+     of the saved text would not match what was seen on screen. */
+'use strict';
+
+// ── LANGUAGE ──────────────────────────────────────────────────────────
 // One page, two languages: English by default, Italian with ?lang=it (the it/
 // folder redirects there). The browser language is deliberately not used, so the
 // main address always opens in English whatever the visitor's settings.
 const STR={
-  en:{appTitle:'PDF Editor',intro:'Open a PDF to add text, symbols, images and a signature, then download the edited file.',
+  en:{appTitle:'PDF Editor',intro:'Open a PDF (or drop it here) to add text, symbols, images and a signature, then download the edited file.',
     choose:'Choose PDF file',privacy:'Everything happens in your browser: the PDF is never uploaded.',
-    new:'New',newTitle:'Open another PDF',text:'Text',signature:'Signature',symbol:'Symbol',image:'Image',download:'Download',
-    smaller:'Smaller text',size:'Text size',bigger:'Larger text',bold:'Bold',italic:'Italic',underline:'Underline',
-    upper:'Convert to UPPERCASE',lower:'Convert to lowercase',sigTitle:'Signature',sigHint:'Draw your signature with the mouse or your finger',
-    clear:'Clear',cancel:'Cancel',useSig:'Use signature',working:'Working…',loadError:'Could not open the PDF: ',
-    placeholder:'Type…',resize:'Resize text',rotate:'Rotate',remove:'Remove',drawFirst:'Draw your signature first!',
-    placeSig:'Click to place the signature',placeImg:'Click to place the image',placeSym:'Click to place the symbol',
-    openFirst:'Open a PDF first.',error:'Error: ',suffix:'_edited',docName:'document'},
-  it:{appTitle:'Editor PDF',intro:'Carica un PDF per aggiungere testo, simboli, immagini e firme. Poi scarica il file modificato.',
+    open:'Open',openTitle:'Open another PDF',undo:'Undo (Ctrl+Z)',redo:'Redo (Ctrl+Y)',
+    text:'Text',textTitle:'Click on the page to type',signature:'Signature',symbol:'Symbol',image:'Image',
+    moreColour:'More colours',zoomOut:'Zoom out',zoomIn:'Zoom in',fit:'Fit',fitTitle:'Fit to width',
+    download:'Download PDF',downloadTitle:'Download (Ctrl+S)',
+    font:'Font',smaller:'Smaller text',size:'Text size (points)',bigger:'Larger text',bold:'Bold',italic:'Italic',underline:'Underline',
+    upper:'UPPERCASE',lower:'lowercase',
+    noteIdle:'Click on the page to type · Enter to confirm · Delete to remove',
+    noteEdit:'Enter or Esc to confirm · Shift+drag the round handle to rotate in steps',
+    sigTitle:'Signature',sigHint:'Draw your signature with the mouse, a pen or your finger',
+    clear:'Clear',cancel:'Cancel',cancelEsc:'Cancel (Esc)',useSig:'Use signature',working:'Working…',
+    placeholder:'Type…',resize:'Resize (Shift: free proportions)',rotate:'Rotate (Shift: 15° steps, double-click: reset)',remove:'Remove',
+    drawFirst:'Draw your signature first.',badImage:'This image cannot be read.',
+    placeSig:'Click where the signature goes',placeImg:'Click where the image goes',placeSym:'Click where the symbol goes',
+    unsaved:'Changes not downloaded yet will be lost. Continue?',
+    loadError:'Could not open the PDF: ',saveError:'Could not save the PDF: ',
+    encrypted:'The PDF is password-protected or encrypted and cannot be edited.',
+    badChars:'Characters the PDF fonts cannot store were replaced with "?": {c}. Use the Symbol tool for marks.',
+    openFirst:'Open a PDF first.',suffix:'_edited',docName:'document'},
+  it:{appTitle:'Editor PDF',intro:'Carica un PDF (o trascinalo qui) per aggiungere testo, simboli, immagini e firme. Poi scarica il file modificato.',
     choose:'Scegli file PDF',privacy:'Tutto avviene nel tuo browser: il PDF non viene mai caricato online.',
-    new:'Nuovo',newTitle:'Carica un altro PDF',text:'Testo',signature:'Firma',symbol:'Simbolo',image:'Img',download:'Scarica',
-    smaller:'Riduci testo',size:'Dimensione testo',bigger:'Ingrandisci testo',bold:'Grassetto',italic:'Corsivo',underline:'Sottolineato',
-    upper:'Converti in MAIUSCOLO',lower:'Converti in minuscolo',sigTitle:'Firma',sigHint:'Disegna la tua firma con il mouse o il dito',
-    clear:'Pulisci',cancel:'Annulla',useSig:'Usa firma',working:'Elaborazione…',loadError:'Errore caricamento: ',
-    placeholder:'Scrivi…',resize:'Ridimensiona testo',rotate:'Ruota',remove:'Rimuovi',drawFirst:'Disegna prima la firma!',
-    placeSig:'Clicca per posizionare la firma',placeImg:'Clicca per posizionare l\'immagine',placeSym:'Clicca per posizionare il simbolo',
-    openFirst:'Carica prima un PDF.',error:'Errore: ',suffix:'_modificato',docName:'documento'}
+    open:'Apri',openTitle:'Apri un altro PDF',undo:'Annulla (Ctrl+Z)',redo:'Ripeti (Ctrl+Y)',
+    text:'Testo',textTitle:'Clicca sulla pagina per scrivere',signature:'Firma',symbol:'Simbolo',image:'Immagine',
+    moreColour:'Altro colore',zoomOut:'Riduci zoom',zoomIn:'Aumenta zoom',fit:'Adatta',fitTitle:'Adatta alla larghezza',
+    download:'Scarica PDF',downloadTitle:'Scarica (Ctrl+S)',
+    font:'Carattere',smaller:'Riduci testo',size:'Dimensione testo (punti)',bigger:'Ingrandisci testo',bold:'Grassetto',italic:'Corsivo',underline:'Sottolineato',
+    upper:'MAIUSCOLO',lower:'minuscolo',
+    noteIdle:'Clicca sulla pagina per scrivere · Invio per confermare · Canc per eliminare',
+    noteEdit:'Invio o Esc per confermare · Maiusc+trascina la maniglia tonda per ruotare a scatti',
+    sigTitle:'Firma',sigHint:'Disegna la firma con il mouse, la penna o il dito',
+    clear:'Pulisci',cancel:'Annulla',cancelEsc:'Annulla (Esc)',useSig:'Usa firma',working:'Elaborazione…',
+    placeholder:'Scrivi…',resize:'Ridimensiona (Maiusc: proporzioni libere)',rotate:'Ruota (Maiusc: scatti di 15°, doppio clic: azzera)',remove:'Elimina',
+    drawFirst:'Disegna prima la firma.',badImage:'Immagine non leggibile.',
+    placeSig:'Clicca dove vuoi la firma',placeImg:'Clicca dove vuoi l\'immagine',placeSym:'Clicca dove vuoi il simbolo',
+    unsaved:'Le modifiche non scaricate andranno perse. Continuare?',
+    loadError:'Errore nel caricamento del PDF: ',saveError:'Errore nel salvataggio: ',
+    encrypted:'Il PDF è protetto da password o cifrato e non può essere modificato.',
+    badChars:'Caratteri non supportati dai font PDF, sostituiti con "?": {c}. Per i simboli usa il pulsante Simbolo.',
+    openFirst:'Carica prima un PDF.',suffix:'_modificato',docName:'documento'}
 };
 const LANG=(()=>{
   const q=new URLSearchParams(location.search).get('lang');
@@ -231,426 +288,747 @@ document.querySelectorAll('[data-t-title]').forEach(el=>el.title=t(el.dataset.tT
 document.querySelectorAll('.lang a').forEach(a=>a.classList.toggle('cur',a.dataset.l===LANG));
 
 pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-const SC=1.5;
-let pdfBytes=null,pjDoc=null,mode='text',placing=false;
-let sigDU=null,sigPW=0,sigPH=0,imgDU=null,imgPW=0,imgPH=0;
-let currentColor='#1e1b4b',suppressNextClick=false;
+
+/* ── MODEL ──────────────────────────────────────────────────────────────
+   Annotations are stored in "page units": the PDF.js viewport at scale 1
+   (1 unit = 1 PDF point, origin at the top left, already corrected for CropBox
+   and /Rotate). On screen they are multiplied by the zoom Z; for the PDF they go
+   through viewport.convertToPdfPoint. Screen and saved file share one geometry,
+   so text stays exactly where it was placed.
+   Text: x,y = top-left corner of the box (line-height LH), size in points.
+   Images: x,y,w,h of the box. rot = degrees clockwise around the box centre. */
+const LH=1.2;                       // text box line-height; must match .tx and #measurer
+const FONTS={                       // CSS stack for each standard PDF font (see stdFont)
+  sans:"Helvetica,Arial,'Liberation Sans','Nimbus Sans',sans-serif",
+  serif:"'Times New Roman',Times,'Liberation Serif','Nimbus Roman',serif",
+  mono:"'Courier New',Courier,'Liberation Mono','Nimbus Mono PS',monospace"
+};
+const SWATCHES=['#1e1b4b','#000000','#888780','#e24b4a','#378add','#1d9e75','#534ab7'];
+const SYMBOLS=['✓','✔','✗','✘','×','○','●','□','■','◆','△','▽','→','←','↑','↓','•','★','☆','✸'];
+const ZOOMS=[0.5,0.75,1,1.25,1.5,1.75,2,2.5,3];   // zoom button steps (limits 50%–300%)
+// Earlier versions worked at a fixed scale of 1.5: default signature and image sizes
+// (pixels at that scale) are divided by OLD_SCALE to keep the same size in points.
+const OLD_SCALE=1.5;
+
+let Z=1.5;                          // current zoom: screen pixels per PDF point
+let pdfBytes=null,pjDoc=null,fileName='';
+let pages=[];              // {page, vp1, el, cv, al, rz, task}
 let anns=[],nid=1;
-let activeTxtAnn=null,activeTxtInp=null;
+let mode='text';           // 'text' | 'place'
+let placeData=null;        // {type, du, w, h}
+let selId=null,editId=null;
+let edit=null;             // {snap, isNew, origText, fmtChanged} of the edit in progress
+let undoStack=[],redoStack=[];
+let dirty=false,io=null;
+const CF={font:'sans',size:12,bold:false,italic:false,underline:false,color:'#1e1b4b'};
 
-// Current formatting defaults
-const CF={fontFamily:'Arial,Helvetica,sans-serif',fontSize:18,bold:false,italic:false,underline:false};
+const $=id=>document.getElementById(id);
+const byId=id=>anns.find(a=>a.id===id);
+const awOf=id=>document.querySelector('.aw[data-id="'+id+'"]');
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
-// Symbol grid
-['✓','✔','✗','✘','×','○','●','□','■','◆','△','▽','→','←','↑','↓','•','★','☆','✸'].forEach(s=>{
-  const b=document.createElement('button');
-  b.className='sbtn';b.textContent=s;b.style.color=currentColor;
-  b.onclick=()=>pickSym(s);
-  document.getElementById('sym-grid').appendChild(b);
+/* ── STATIC UI ──────────────────────────────────────────────────────── */
+SWATCHES.forEach(c=>{
+  const d=document.createElement('div');
+  d.className='csw';d.dataset.c=c;d.style.background=c;d.title=c;
+  d.onclick=()=>setColor(c);
+  $('swatches').appendChild(d);
 });
+SYMBOLS.forEach(s=>{
+  const b=document.createElement('button');
+  b.className='sbtn';b.textContent=s;
+  b.onclick=()=>pickSym(s);
+  $('sym-grid').appendChild(b);
+});
+syncFmtBar();
 
-// File inputs
-const fi=document.getElementById('fi'),ii=document.getElementById('ii');
-fi.onchange=e=>e.target.files[0]&&loadF(e.target.files[0]);
-const dz=document.getElementById('dz');
+/* ── LOADING ────────────────────────────────────────────────────────── */
+function pickPdf(){$('fi').value='';$('fi').click();}
+$('fi').onchange=e=>loadF(e.target.files[0]);
+
+const dz=$('dz');
 dz.ondragover=e=>{e.preventDefault();dz.classList.add('over')};
 dz.ondragleave=()=>dz.classList.remove('over');
-dz.ondrop=e=>{e.preventDefault();dz.classList.remove('over');e.dataTransfer.files[0]&&loadF(e.dataTransfer.files[0])};
-
-function newPDF(){fi.value='';fi.click();}
-
-async function loadF(f){
-  sp(1);
-  try{
-    anns=[];nid=1;mode='text';placing=false;activeTxtAnn=null;activeTxtInp=null;
-    document.getElementById('ph').style.display='none';
-    pdfBytes=new Uint8Array(await f.arrayBuffer());
-    pjDoc=await pdfjsLib.getDocument({data:pdfBytes.slice()}).promise;
-    document.getElementById('fn').textContent=f.name;
-    document.getElementById('us').style.display='none';
-    document.getElementById('es').style.display='flex';
-    setMode('text');
-    await renderAll();
-  }catch(e){alert(t('loadError')+e.message);}
-  sp(0);
-}
-
-async function renderAll(){
-  const pa=document.getElementById('pa');pa.innerHTML='';
-  for(let i=1;i<=pjDoc.numPages;i++){
-    const page=await pjDoc.getPage(i);
-    const vp=page.getViewport({scale:SC});
-    const pg=document.createElement('div');
-    pg.className='pg';pg.dataset.pi=i-1;
-    pg.style.width=vp.width+'px';pg.style.height=vp.height+'px';
-    const cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;
-    await page.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
-    const al=document.createElement('div');al.className='al';al.dataset.pi=i-1;
-    pg.appendChild(cv);pg.appendChild(al);pa.appendChild(pg);
-    pg.addEventListener('click',onPgClick);
-  }
-}
-
-function onPgClick(e){
-  if(suppressNextClick){suppressNextClick=false;return;}
-  if(e.target.closest('.aw'))return;
-  const pg=e.currentTarget,r=pg.getBoundingClientRect();
-  const x=e.clientX-r.left,y=e.clientY-r.top,pi=parseInt(pg.dataset.pi);
-  if(mode==='text') addText(pi,x,y);
-  else if(placing&&mode==='sign') placeSig(pi,x,y);
-  else if(placing&&(mode==='image'||mode==='symbol')) placeImg(pi,x,y);
-}
-
-// ── TEXT ────────────────────────────────────────────────────────
-function addText(pi,x,y){
-  const ann={id:nid++,type:'text',pi,x,y,text:'',color:currentColor,
-    fontFamily:CF.fontFamily,fontSize:CF.fontSize,bold:CF.bold,italic:CF.italic,underline:CF.underline,
-    w:80,h:CF.fontSize,rotation:0};
-  anns.push(ann);mkAnn(ann,true);
-}
-
-function applyInputStyles(inp,ann){
-  inp.style.fontFamily=ann.fontFamily||'Arial,Helvetica,sans-serif';
-  inp.style.fontSize=(ann.fontSize||18)+'px';
-  inp.style.color=ann.color||'#1e1b4b';
-  inp.style.fontWeight=ann.bold?'bold':'normal';
-  inp.style.fontStyle=ann.italic?'italic':'normal';
-  inp.style.textDecoration=ann.underline?'underline':'none';
-  inp.style.width=Math.max(70,ann.text.length*(ann.fontSize||18)*0.6+20)+'px';
-}
-
-function syncFmtBar(ann){
-  CF.fontFamily=ann.fontFamily||'Arial,Helvetica,sans-serif';
-  CF.fontSize=ann.fontSize||18;
-  CF.bold=!!ann.bold;CF.italic=!!ann.italic;CF.underline=!!ann.underline;
-  const sel=document.getElementById('fam-sel');
-  sel.value=CF.fontFamily;sel.style.fontFamily=CF.fontFamily;
-  document.getElementById('fs-inp').value=CF.fontSize;
-  ['b','i','u'].forEach((k,i)=>{
-    document.getElementById('fmtb-'+k).classList.toggle('on',[CF.bold,CF.italic,CF.underline][i]);
-  });
-}
-
-function getActive(){
-  if(activeTxtAnn&&anns.find(a=>a.id===activeTxtAnn.id)) return {ann:activeTxtAnn,inp:activeTxtInp};
-  return null;
-}
-
-// Prevent fmt-bar buttons from stealing focus; allow select/input through
-function fmtMousedown(e){
-  if(e.target.tagName!=='SELECT'&&e.target.tagName!=='INPUT') e.preventDefault();
-}
-
-function fmtChange(){
-  const sel=document.getElementById('fam-sel');
-  CF.fontFamily=sel.value; sel.style.fontFamily=sel.value;
-  const f=getActive();
-  if(f){f.ann.fontFamily=CF.fontFamily;applyInputStyles(f.inp,f.ann);}
-}
-
-function setFs(v){
-  if(isNaN(v)||v<1)return;
-  const val=Math.max(6,Math.min(96,Math.round(v)));
-  CF.fontSize=val;document.getElementById('fs-inp').value=val;
-  const f=getActive();
-  if(f){
-    f.ann.fontSize=val;f.ann.h=val;
-    f.ann.w=Math.max(70,f.ann.text.length*val*0.6+20);
-    applyInputStyles(f.inp,f.ann);
-    f.inp.closest('.aw').style.top=(f.ann.y-val-2)+'px';
-  }
-}
-
-function chgFs(d){setFs(CF.fontSize+d);}
-
-function toggleFmt(k){
-  CF[k]=!CF[k];
-  document.getElementById('fmtb-'+k[0]).classList.toggle('on',CF[k]);
-  const f=getActive();
-  if(f){f.ann[k]=CF[k];applyInputStyles(f.inp,f.ann);}
-}
-
-function applyCase(dir){
-  const f=getActive();if(!f)return;
-  const inp=f.inp,s=inp.selectionStart,en=inp.selectionEnd;
-  const transform=v=>dir==='upper'?v.toUpperCase():v.toLowerCase();
-  if(s===en){inp.value=transform(inp.value);}
-  else{inp.value=inp.value.slice(0,s)+transform(inp.value.slice(s,en))+inp.value.slice(en);inp.setSelectionRange(s,en);}
-  f.ann.text=inp.value;
-}
-
-// ── ANNOTATIONS ─────────────────────────────────────────────────
-function mkAnn(ann,ed=false){
-  const al=document.querySelector('.al[data-pi="'+ann.pi+'"]');if(!al)return;
-  const oe=al.querySelector('[data-id="'+ann.id+'"]');if(oe)oe.remove();
-  const aw=document.createElement('div');
-  aw.className='aw';aw.dataset.id=ann.id;
-  aw.style.transform=`rotate(${ann.rotation||0}deg)`;
-
-  if(ann.type==='text'){
-    aw.style.cssText+=`;left:${ann.x}px;top:${ann.y-(ann.fontSize||18)-2}px;transform:rotate(${ann.rotation||0}deg)`;
-    const dh=document.createElement('div');dh.className='dh';
-    dh.innerHTML='<i class="ti ti-grip-vertical" aria-hidden="true"></i>';
-    addDrag(dh,aw,ann,'text');
-    aw.appendChild(dh);
-
-    const inp=document.createElement('input');
-    inp.type='text';inp.className='tin'+(ed?' e':'');
-    inp.value=ann.text;inp.placeholder=t('placeholder');
-    inp.readOnly=!ed;
-    applyInputStyles(inp,ann);
-    if(ed)setTimeout(()=>inp.focus(),20);
-    inp.onfocus=()=>{activeTxtAnn=ann;activeTxtInp=inp;syncFmtBar(ann);};
-    inp.oninput=()=>{
-      ann.text=inp.value;
-      ann.w=Math.max(70,inp.value.length*(ann.fontSize||18)*0.6+20);
-      inp.style.width=ann.w+'px';
-    };
-    inp.onblur=()=>{
-      if(!ann.text.trim()){anns=anns.filter(a=>a.id!==ann.id);aw.remove();return;}
-      inp.className='tin';inp.readOnly=true;
-    };
-    inp.ondblclick=()=>{inp.readOnly=false;inp.className='tin e';inp.focus();syncFmtBar(ann);};
-    inp.onkeydown=e=>{if(e.key==='Enter'||e.key==='Escape')inp.blur()};
-    aw.appendChild(inp);
-
-    // Font size resize handle
-    const rh=document.createElement('div');rh.className='rh';rh.title=t('resize');
-    rh.addEventListener('mousedown',e=>{
-      e.stopPropagation();e.preventDefault();
-      const sy=e.clientY,sf=ann.fontSize||18;
-      const mv=ev=>{
-        suppressNextClick=true;
-        const val=Math.max(6,Math.min(96,sf+Math.round((ev.clientY-sy)/3)));
-        ann.fontSize=val;ann.h=val;
-        ann.w=Math.max(70,ann.text.length*val*0.6+20);
-        CF.fontSize=val;document.getElementById('fs-inp').value=val;
-        inp.style.fontSize=val+'px';inp.style.width=ann.w+'px';
-        aw.style.top=(ann.y-val-2)+'px';
-      };
-      const up=()=>{document.removeEventListener('mousemove',mv);document.removeEventListener('mouseup',up)};
-      document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up);
-    });
-    aw.appendChild(rh);
-
-  }else{
-    aw.style.cssText+=`;left:${ann.x}px;top:${ann.y}px;cursor:move;transform:rotate(${ann.rotation||0}deg)`;
-    const img=document.createElement('img');
-    img.src=ann.du;img.style.cssText=`width:${ann.w}px;height:${ann.h}px;display:block;pointer-events:none;user-select:none`;
-    aw.appendChild(img);
-    const rh=document.createElement('div');rh.className='rh';
-    rh.addEventListener('mousedown',e=>{
-      e.stopPropagation();e.preventDefault();
-      const sx=e.clientX,sy=e.clientY,sw=ann.w,sh=ann.h;
-      const mv=ev=>{suppressNextClick=true;ann.w=Math.max(10,sw+(ev.clientX-sx));ann.h=Math.max(10,sh+(ev.clientY-sy));img.style.width=ann.w+'px';img.style.height=ann.h+'px'};
-      const up=()=>{document.removeEventListener('mousemove',mv);document.removeEventListener('mouseup',up)};
-      document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up);
-    });
-    aw.appendChild(rh);
-    addDrag(aw,aw,ann,'image');
-  }
-
-  // Rotation handle (all types)
-  const roth=document.createElement('div');roth.className='roth';roth.title=t('rotate');
-  roth.addEventListener('mousedown',e=>{
-    e.stopPropagation();e.preventDefault();
-    const r=aw.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
-    const sa=Math.atan2(e.clientY-cy,e.clientX-cx),sr=ann.rotation||0;
-    const mv=ev=>{suppressNextClick=true;ann.rotation=sr+(Math.atan2(ev.clientY-cy,ev.clientX-cx)-sa)*180/Math.PI;aw.style.transform=`rotate(${ann.rotation}deg)`};
-    const up=()=>{document.removeEventListener('mousemove',mv);document.removeEventListener('mouseup',up)};
-    document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up);
-  });
-  aw.appendChild(roth);
-
-  const xb=document.createElement('button');xb.className='xb';xb.textContent='×';xb.setAttribute('aria-label',t('remove'));
-  xb.onclick=e=>{e.stopPropagation();anns=anns.filter(a=>a.id!==ann.id);aw.remove()};
-  aw.appendChild(xb);al.appendChild(aw);
-}
-
-function addDrag(handle,aw,ann,kind){
-  handle.addEventListener('mousedown',e=>{
-    if(e.target.classList.contains('xb')||e.target.classList.contains('rh')||e.target.classList.contains('roth'))return;
-    if(kind==='text'&&e.target.tagName==='INPUT')return;
-    e.preventDefault();e.stopPropagation();
-    if(kind==='text'){const inp=aw.querySelector('input');if(inp&&!inp.readOnly){inp.blur();inp.readOnly=true;inp.className='tin';}}
-    const sx=e.clientX,sy=e.clientY,ax=ann.x,ay=ann.y;
-    const mv=ev=>{
-      suppressNextClick=true;ann.x=ax+(ev.clientX-sx);ann.y=ay+(ev.clientY-sy);
-      aw.style.left=ann.x+'px';
-      aw.style.top=(kind==='text'?(ann.y-(ann.fontSize||18)-2):ann.y)+'px';
-    };
-    const up=()=>{document.removeEventListener('mousemove',mv);document.removeEventListener('mouseup',up)};
-    document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up);
-  });
-}
-
-// ── MODE ────────────────────────────────────────────────────────
-function setMode(m){
-  mode=m;placing=false;
-  document.getElementById('ph').style.display='none';
-  document.getElementById('fmt-bar').style.display=m==='text'?'flex':'none';
-  ['bt','bs','bsym','bi'].forEach(id=>document.getElementById(id).classList.remove('on'));
-  if(m==='text')document.getElementById('bt').classList.add('on');
-}
-function showHint(icon,txt,btn){
-  ['bt','bs','bsym','bi'].forEach(id=>document.getElementById(id).classList.remove('on'));
-  if(btn)document.getElementById(btn).classList.add('on');
-  document.getElementById('ph-icon').className='ti ti-'+icon;
-  document.getElementById('ph-txt').textContent=txt;
-  document.getElementById('ph').style.display='flex';
-  document.getElementById('fmt-bar').style.display='none';
-}
-
-// ── COLOR ───────────────────────────────────────────────────────
-function setColor(hex){
-  currentColor=hex;
-  try{document.getElementById('cpick').value=hex;}catch(e){}
-  document.querySelectorAll('.csw').forEach(s=>s.classList.toggle('sel',s.dataset.c===hex));
-  document.querySelectorAll('.sbtn').forEach(b=>b.style.color=hex);
-  const f=getActive();if(f){f.ann.color=hex;applyInputStyles(f.inp,f.ann);}
-}
-
-// ── SYMBOL PANEL ────────────────────────────────────────────────
-function toggleSymPanel(){
-  const p=document.getElementById('sym-panel');
-  if(p.style.display==='none'||!p.style.display){
-    const r=document.getElementById('bsym').getBoundingClientRect();
-    p.style.left=Math.min(r.left,window.innerWidth-230)+'px';
-    p.style.top=(r.bottom+4)+'px';p.style.display='block';
-  }else{p.style.display='none';}
-}
-document.addEventListener('click',e=>{
-  const p=document.getElementById('sym-panel');
-  if(p&&p.style.display!=='none'&&!e.target.closest('#sym-panel')&&!e.target.closest('#bsym')) p.style.display='none';
+// A PDF dropped anywhere in the window opens in the editor, instead of the browser
+// replacing the page with its own PDF viewer.
+window.addEventListener('dragover',e=>e.preventDefault());
+window.addEventListener('drop',e=>{
+  e.preventDefault();dz.classList.remove('over');
+  const f=e.dataTransfer.files[0];
+  if(f&&(f.type==='application/pdf'||/\.pdf$/i.test(f.name)))loadF(f);
 });
 
-// ── SIGNATURE ───────────────────────────────────────────────────
-const sc=document.getElementById('sc'),sctx=sc.getContext('2d');
-sctx.strokeStyle='#2c2c2a';sctx.lineWidth=2;sctx.lineCap='round';sctx.lineJoin='round';
-let sd=false,lx=0,ly=0;
-function gp(e){const r=sc.getBoundingClientRect(),sx=sc.width/r.width,sy=sc.height/r.height,s=e.touches?e.touches[0]:e;return[(s.clientX-r.left)*sx,(s.clientY-r.top)*sy]}
-sc.onmousedown=e=>{sd=true;[lx,ly]=gp(e)};sc.ontouchstart=e=>{e.preventDefault();sd=true;[lx,ly]=gp(e)};
-sc.onmousemove=e=>{if(!sd)return;const[x,y]=gp(e);sctx.beginPath();sctx.moveTo(lx,ly);sctx.lineTo(x,y);sctx.stroke();[lx,ly]=[x,y]};
-sc.ontouchmove=e=>{e.preventDefault();if(!sd)return;const[x,y]=gp(e);sctx.beginPath();sctx.moveTo(lx,ly);sctx.lineTo(x,y);sctx.stroke();[lx,ly]=[x,y]};
-sc.onmouseup=sc.ontouchend=()=>sd=false;
-function openSig(){sctx.clearRect(0,0,sc.width,sc.height);document.getElementById('sig-modal').style.display='flex'}
-function okSig(){
-  const r=trim(sc);if(!r){alert(t('drawFirst'));return;}
-  sigDU=r.du;sigPW=r.w;sigPH=r.h;
-  document.getElementById('sig-modal').style.display='none';
-  placing=true;mode='sign';showHint('signature',t('placeSig'),'bs');
-}
-function placeSig(pi,x,y){
-  const W=Math.min(sigPW,170),H=Math.round(sigPH*W/sigPW);
-  anns.push({id:nid++,type:'signature',pi,x:x-W/2,y:y-H/2,du:sigDU,w:W,h:H,rotation:0});
-  mkAnn(anns[anns.length-1]);placing=false;setMode('text');
-}
-function trim(c){
-  const ctx=c.getContext('2d'),d=ctx.getImageData(0,0,c.width,c.height).data;
-  let x0=c.width,y0=c.height,x1=0,y1=0,ok=false;
-  for(let y=0;y<c.height;y++) for(let x=0;x<c.width;x++) if(d[(y*c.width+x)*4+3]>8){ok=true;x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}
-  if(!ok)return null;
-  const p=6,X=Math.max(0,x0-p),Y=Math.max(0,y0-p),W=Math.min(c.width,x1+p+1)-X,H=Math.min(c.height,y1+p+1)-Y;
-  const cv=document.createElement('canvas');cv.width=W;cv.height=H;
-  cv.getContext('2d').drawImage(c,X,Y,W,H,0,0,W,H);
-  return{du:cv.toDataURL('image/png'),w:W,h:H};
+/** Opens the PDF File `f`: clears annotations and history, reads the size of every
+ *  page and builds the view. Errors (not a PDF, damaged file) are shown in an alert
+ *  and the previous state is kept. */
+async function loadF(f){
+  if(!f)return;
+  if(dirty&&anns.length&&!confirm(t('unsaved')))return;
+  busy(true);
+  try{
+    const bytes=new Uint8Array(await f.arrayBuffer());
+    const doc=await pdfjsLib.getDocument({data:bytes.slice()}).promise;
+    const list=[];
+    for(let i=1;i<=doc.numPages;i++){
+      const p=await doc.getPage(i);
+      list.push({page:p,vp1:p.getViewport({scale:1}),rz:null,task:null});
+    }
+    if(pjDoc)pjDoc.destroy();
+    pdfBytes=bytes;pjDoc=doc;fileName=f.name;pages=list;
+    anns=[];nid=1;undoStack=[];redoStack=[];selId=editId=null;edit=null;dirty=false;
+    $('fn').textContent=f.name;$('fn').title=f.name;
+    $('us').style.display='none';$('es').style.display='flex';
+    setMode('text');updUndo();
+    Z=clamp(Math.min(1.5,fitZoom()),0.5,3);
+    buildPages();
+  }catch(e){alert(t('loadError')+e.message);console.error(e);}
+  busy(false);
 }
 
-// ── IMAGE ───────────────────────────────────────────────────────
-ii.onchange=e=>{
-  const f=e.target.files[0];if(!f)return;e.target.value='';
+/* ── PAGE RENDERING (lazy: only pages near the view) ────────────────── */
+/** Rebuilds the containers of all pages at zoom Z and puts the annotations back.
+ *  Canvases are only drawn when a page gets close to the view (IntersectionObserver),
+ *  so opening and zooming stay fast on long PDFs. */
+function buildPages(){
+  const pa=$('pa');
+  const ratio=pa.scrollHeight?pa.scrollTop/pa.scrollHeight:0;
+  if(io)io.disconnect();
+  pages.forEach(p=>{if(p.task)p.task.cancel();p.task=null;p.rz=null;});
+  pa.innerHTML='';
+  io=new IntersectionObserver(en=>en.forEach(x=>{if(x.isIntersecting)renderPage(+x.target.dataset.pi)}),
+    {root:pa,rootMargin:'800px 0px'});
+  pages.forEach((p,pi)=>{
+    const w=p.vp1.width*Z,h=p.vp1.height*Z;
+    const el=document.createElement('div');
+    el.className='pg';el.dataset.pi=pi;
+    el.style.width=w+'px';el.style.height=h+'px';
+    const cv=document.createElement('canvas');
+    cv.style.width=w+'px';cv.style.height=h+'px';
+    const al=document.createElement('div');al.className='al';
+    const num=document.createElement('span');num.className='pnum';num.textContent=(pi+1)+' / '+pages.length;
+    el.append(cv,al,num);pa.appendChild(el);
+    el.addEventListener('pointerdown',onPagePointerDown);
+    Object.assign(p,{el,cv,al});
+    io.observe(el);
+  });
+  anns.forEach(mkAnn);
+  if(selId!==null)select(selId);
+  pa.scrollTop=ratio*pa.scrollHeight;
+  $('zlbl').textContent=Math.round(Z*100)+'%';
+}
+
+/** Draws page `pi` at the current zoom, at the screen's real resolution
+ *  (devicePixelRatio) for sharp text. A render still in progress is cancelled. */
+async function renderPage(pi){
+  const p=pages[pi];
+  if(!p||p.rz===Z)return;
+  if(p.task)p.task.cancel();
+  const dpr=window.devicePixelRatio||1;
+  const vp=p.page.getViewport({scale:Z*dpr});
+  // Render off-screen, then copy: no white flash while zooming.
+  const off=document.createElement('canvas');
+  off.width=Math.floor(vp.width);off.height=Math.floor(vp.height);
+  const task=p.page.render({canvasContext:off.getContext('2d'),viewport:vp});
+  p.task=task;p.rz=Z;
+  let ok=true;
+  try{await task.promise;}
+  catch(e){ok=false;if(e&&e.name!=='RenderingCancelledException')console.error(e);}
+  if(p.task!==task)return;          // superseded by a newer render
+  p.task=null;
+  if(!ok){p.rz=null;return;}
+  p.cv.width=off.width;p.cv.height=off.height;
+  p.cv.getContext('2d').drawImage(off,0,0);
+}
+
+/* ── ZOOM ───────────────────────────────────────────────────────────── */
+function setZoom(z){
+  z=clamp(z,0.5,3);
+  if(Math.abs(z-Z)<1e-3)return;
+  commitEdit();Z=z;buildPages();
+}
+function stepZoom(d){
+  if(d>0)setZoom(ZOOMS.find(v=>v>Z+1e-3)??3);
+  else setZoom([...ZOOMS].reverse().find(v=>v<Z-1e-3)??0.5);
+}
+function fitWidth(){
+  if(!pages.length)return;
+  setZoom(fitZoom());
+}
+// Usable width: the area's padding (2×24) plus room for the vertical scrollbar.
+function fitZoom(){
+  return ($('pa').clientWidth-48-24)/Math.max(...pages.map(p=>p.vp1.width));
+}
+// Ctrl+wheel: steps add up and the zoom is applied once per frame,
+// otherwise every event would rebuild all the pages.
+let wheelAcc=0,wheelRaf=0;
+$('pa').addEventListener('wheel',e=>{
+  if(!e.ctrlKey)return;
+  e.preventDefault();
+  wheelAcc+=e.deltaY;
+  if(!wheelRaf)wheelRaf=requestAnimationFrame(()=>{
+    wheelRaf=0;const f=Math.exp(-wheelAcc*0.0025);wheelAcc=0;setZoom(Z*f);
+  });
+},{passive:false});
+
+/* ── PAGE INTERACTION ───────────────────────────────────────────────── */
+function onPagePointerDown(e){
+  if(e.button!==0||e.target.closest('.aw'))return;
+  const pg=e.currentTarget,r=pg.getBoundingClientRect(),pi=+pg.dataset.pi;
+  const x=(e.clientX-r.left)/Z,y=(e.clientY-r.top)/Z;
+  e.preventDefault();
+  if(mode==='place'){place(pi,x,y);return;}
+  // A click outside a text being edited only confirms it: no stray new box.
+  if(editId!==null||selId!==null){commitEdit();select(null);return;}
+  addText(pi,x,y);
+}
+
+/* ── TEXT ───────────────────────────────────────────────────────────── */
+function addText(pi,x,y){
+  const snap=snapshot();
+  const a={id:nid++,type:'text',pi,text:'',rot:0,
+    font:CF.font,size:CF.size,bold:CF.bold,italic:CF.italic,underline:CF.underline,color:CF.color,
+    x,y:y-CF.size*LH/2};          // the click lands at mid-height of the line
+  anns.push(a);mkAnn(a);
+  startEdit(a.id,{snap,isNew:true});
+}
+
+function styleText(a){
+  const aw=awOf(a.id);if(!aw)return;
+  const tx=aw.querySelector('.tx');
+  tx.style.fontFamily=FONTS[a.font]||FONTS.sans;
+  tx.style.fontSize=(a.size*Z)+'px';
+  tx.style.color=a.color;
+  tx.style.fontWeight=a.bold?'bold':'normal';
+  tx.style.fontStyle=a.italic?'italic':'normal';
+  tx.style.textDecoration=a.underline?'underline':'none';
+}
+
+/** Starts editing text `id`. `opts.snap` is the state saved for undo (for a new box:
+ *  the state before it was created); `opts.isNew` marks a box just created, which is
+ *  dropped without an undo entry if it stays empty. */
+function startEdit(id,opts={}){
+  const a=byId(id),aw=awOf(id);if(!a||!aw)return;
+  if(editId!==null&&editId!==id)commitEdit();
+  editId=id;
+  edit={snap:opts.snap||snapshot(),isNew:!!opts.isNew,origText:a.text,fmtChanged:false};
+  select(id);
+  const tx=aw.querySelector('.tx');
+  try{tx.contentEditable='plaintext-only';}catch(_){tx.contentEditable='true';}
+  aw.classList.add('editing');
+  tx.focus({preventScroll:true});
+  const rg=document.createRange();rg.selectNodeContents(tx);rg.collapse(false);
+  const s=window.getSelection();s.removeAllRanges();s.addRange(rg);
+  $('fmt-note').textContent=t('noteEdit');
+}
+
+/** Ends the edit in progress, if any. A text left empty is removed. One undo entry
+ *  covers the whole typing session, and only if something changed. Also called from
+ *  blur: setting editId=null first prevents re-entry. */
+function commitEdit(){
+  if(editId===null)return;
+  const id=editId,e=edit;editId=null;edit=null;
+  const a=byId(id),aw=awOf(id);
+  if(aw){
+    const tx=aw.querySelector('.tx');
+    tx.contentEditable='false';aw.classList.remove('editing');
+    if(a)a.text=tx.textContent.replace(/[\r\n]+/g,' ');
+  }
+  window.getSelection().removeAllRanges();
+  resetNote();
+  if(!a)return;
+  if(!a.text.trim()){
+    anns=anns.filter(x=>x!==a);if(aw)aw.remove();
+    if(selId===id)selId=null;
+    if(!e.isNew)pushUndo(e.snap);
+  }else if(e.isNew||a.text!==e.origText||e.fmtChanged){
+    pushUndo(e.snap);
+  }
+}
+
+function resetNote(){$('fmt-note').textContent=t('noteIdle');}
+
+/* ── FORMAT ─────────────────────────────────────────────────────────── */
+function fmtTarget(){
+  const id=editId??selId;const a=id!==null?byId(id):null;
+  return a&&a.type==='text'?a:null;
+}
+/** Applies `patch` (e.g. {bold:true}) to the default format CF and to the selected or
+ *  edited text, if any. While typing it does not add separate undo entries. */
+function applyFmt(patch){
+  Object.assign(CF,patch);
+  const a=fmtTarget();
+  if(a&&Object.keys(patch).some(k=>a[k]!==patch[k])){
+    if(editId===a.id)edit.fmtChanged=true;else pushUndo();
+    Object.assign(a,patch);styleText(a);
+  }
+  syncFmtBar();
+}
+// The format bar must not take focus away from the text being typed.
+$('fmt-bar').addEventListener('mousedown',e=>{
+  if(!['SELECT','INPUT','OPTION'].includes(e.target.tagName))e.preventDefault();
+});
+function setSize(v){
+  if(!isFinite(v)||v<=0){syncFmtBar();return;}
+  applyFmt({size:clamp(Math.round(v*2)/2,4,144)});
+}
+function chgSize(d){setSize(CF.size+d);}
+function toggleFmt(k){applyFmt({[k]:!CF[k]});}
+function setColor(hex){
+  applyFmt({color:hex});
+  document.querySelectorAll('.sbtn').forEach(b=>b.style.color=hex);
+}
+function syncFmtBar(){
+  $('fam-sel').value=CF.font;$('fam-sel').style.fontFamily=FONTS[CF.font];
+  $('fs-inp').value=CF.size;
+  ['bold','italic','underline'].forEach(k=>$('fmtb-'+k).classList.toggle('on',!!CF[k]));
+  $('cpick').value=CF.color;
+  document.querySelectorAll('.csw').forEach(s=>s.classList.toggle('sel',s.dataset.c.toLowerCase()===CF.color.toLowerCase()));
+  document.querySelectorAll('.sbtn').forEach(b=>b.style.color=CF.color);
+}
+function applyCase(dir){
+  const a=fmtTarget();if(!a)return;
+  const tf=v=>dir==='upper'?v.toLocaleUpperCase(LANG):v.toLocaleLowerCase(LANG);
+  const aw=awOf(a.id),tx=aw.querySelector('.tx');
+  const s=window.getSelection();
+  if(editId===a.id&&s.rangeCount&&!s.isCollapsed&&tx.contains(s.anchorNode)){
+    document.execCommand('insertText',false,tf(s.toString()));   // selection only
+    return;
+  }
+  const nt=tf(a.text);if(nt===a.text)return;
+  if(editId===a.id)edit.fmtChanged=true;else pushUndo();
+  a.text=nt;tx.textContent=nt;
+}
+
+/* ── ANNOTATIONS (DOM) ──────────────────────────────────────────────── */
+function placeAw(aw,a){
+  aw.style.left=(a.x*Z)+'px';aw.style.top=(a.y*Z)+'px';
+  aw.style.transform=a.rot?`rotate(${a.rot}deg)`:'';
+}
+
+/** Creates (or re-creates) the DOM element of annotation `a` on its page, with the
+ *  resize, rotate and remove handles. Handlers always look the annotation up by id:
+ *  after an undo the objects in `anns` are new copies. */
+function mkAnn(a){
+  const p=pages[a.pi];if(!p||!p.al)return;
+  const old=awOf(a.id);if(old)old.remove();
+  const aw=document.createElement('div');
+  aw.className='aw';aw.dataset.id=a.id;
+  placeAw(aw,a);
+
+  if(a.type==='text'){
+    const tx=document.createElement('div');
+    tx.className='tx';tx.textContent=a.text;tx.spellcheck=false;tx.dataset.ph=t('placeholder');
+    tx.addEventListener('input',()=>{const x=byId(a.id);if(x)x.text=tx.textContent;});
+    tx.addEventListener('keydown',ev=>{
+      if(ev.key==='Enter'||ev.key==='Escape'){ev.preventDefault();commitEdit();}
+      ev.stopPropagation();
+    });
+    tx.addEventListener('paste',ev=>{
+      ev.preventDefault();
+      const s=(ev.clipboardData.getData('text/plain')||'').replace(/[\r\n\t]+/g,' ');
+      document.execCommand('insertText',false,s);
+    });
+    tx.addEventListener('blur',()=>{if(editId===a.id)commitEdit();});
+    aw.appendChild(tx);
+  }else{
+    const img=document.createElement('img');
+    img.src=a.du;img.alt='';img.draggable=false;
+    img.style.width=(a.w*Z)+'px';img.style.height=(a.h*Z)+'px';
+    aw.appendChild(img);
+  }
+
+  aw.addEventListener('pointerdown',ev=>onAnnPointerDown(ev,aw,a.id));
+  aw.addEventListener('dblclick',ev=>{ev.stopPropagation();const x=byId(a.id);if(x&&x.type==='text'&&editId!==a.id)startEdit(a.id);});
+
+  const rh=document.createElement('div');rh.className='hd rh';rh.title=t('resize');
+  rh.addEventListener('pointerdown',ev=>onResize(ev,aw,a.id));
+  const roth=document.createElement('div');roth.className='hd roth';roth.title=t('rotate');
+  roth.addEventListener('pointerdown',ev=>onRotate(ev,aw,a.id));
+  roth.addEventListener('dblclick',ev=>{ev.stopPropagation();const x=byId(a.id);if(x&&x.rot){pushUndo();x.rot=0;placeAw(aw,x);}});
+  const xb=document.createElement('button');xb.className='hd xb';xb.textContent='×';xb.title=t('remove');xb.setAttribute('aria-label',t('remove'));
+  xb.addEventListener('pointerdown',ev=>ev.stopPropagation());
+  xb.addEventListener('click',ev=>{ev.stopPropagation();removeAnn(a.id);});
+  aw.append(rh,roth,xb);
+  p.al.appendChild(aw);
+  if(a.type==='text')styleText(a);
+  if(a.id===selId)aw.classList.add('sel');
+}
+
+// Drag with a 3-pixel threshold: a click without movement on a text opens it for editing.
+function onAnnPointerDown(ev,aw,id){
+  if(ev.button!==0||ev.target.closest('.hd'))return;
+  ev.stopPropagation();
+  if(editId===id)return;                 // inside the text being edited: let the caret work
+  ev.preventDefault();
+  commitEdit();
+  const a=byId(id);if(!a)return;
+  select(id);
+  const sx=ev.clientX,sy=ev.clientY,ax=a.x,ay=a.y;
+  let moved=false;
+  aw.setPointerCapture(ev.pointerId);
+  const mv=e=>{
+    if(!moved&&Math.hypot(e.clientX-sx,e.clientY-sy)<3)return;
+    if(!moved){moved=true;pushUndo();}
+    a.x=ax+(e.clientX-sx)/Z;a.y=ay+(e.clientY-sy)/Z;
+    placeAw(aw,a);
+  };
+  const up=()=>{
+    aw.removeEventListener('pointermove',mv);aw.removeEventListener('pointerup',up);aw.removeEventListener('pointercancel',up);
+    if(!moved&&a.type==='text')startEdit(id);
+  };
+  aw.addEventListener('pointermove',mv);aw.addEventListener('pointerup',up);aw.addEventListener('pointercancel',up);
+}
+
+function onResize(ev,aw,id){
+  if(ev.button!==0)return;
+  ev.stopPropagation();ev.preventDefault();
+  commitEdit();
+  const a=byId(id);if(!a)return;
+  select(id);
+  const h=ev.currentTarget;h.setPointerCapture(ev.pointerId);
+  const sx=ev.clientX,sy=ev.clientY;
+  const s0={size:a.size,w:a.w,h:a.h,boxH:aw.offsetHeight};
+  let started=false;
+  const mv=e=>{
+    if(!started){started=true;pushUndo();}
+    const dx=(e.clientX-sx)/Z,dy=(e.clientY-sy)/Z;
+    if(a.type==='text'){
+      const k=Math.max(0.1,(s0.boxH/Z+dy)/(s0.boxH/Z));
+      a.size=clamp(Math.round(s0.size*k*2)/2,4,144);
+      CF.size=a.size;$('fs-inp').value=a.size;
+      styleText(a);
+    }else{
+      a.w=Math.max(6,s0.w+dx);
+      a.h=e.shiftKey?Math.max(6,s0.h+dy):a.w*s0.h/s0.w;
+      const img=aw.querySelector('img');img.style.width=(a.w*Z)+'px';img.style.height=(a.h*Z)+'px';
+    }
+  };
+  const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up);};
+  h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up);
+}
+
+function onRotate(ev,aw,id){
+  if(ev.button!==0)return;
+  ev.stopPropagation();ev.preventDefault();
+  commitEdit();
+  const a=byId(id);if(!a)return;
+  select(id);
+  const h=ev.currentTarget;h.setPointerCapture(ev.pointerId);
+  const r=aw.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  const a0=Math.atan2(ev.clientY-cy,ev.clientX-cx),r0=a.rot||0;
+  let started=false;
+  const mv=e=>{
+    if(!started){started=true;pushUndo();}
+    let d=r0+(Math.atan2(e.clientY-cy,e.clientX-cx)-a0)*180/Math.PI;
+    d=((d%360)+540)%360-180;
+    if(e.shiftKey)d=Math.round(d/15)*15;
+    else if(Math.abs(d)<3)d=0;            // gentle snap to horizontal
+    a.rot=d;placeAw(aw,a);
+  };
+  const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up);};
+  h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up);
+}
+
+function select(id){
+  selId=id;
+  document.querySelectorAll('.aw.sel').forEach(x=>{if(+x.dataset.id!==id)x.classList.remove('sel');});
+  if(id===null)return;
+  const aw=awOf(id);if(aw)aw.classList.add('sel');
+  const a=byId(id);
+  if(a&&a.type==='text'){
+    Object.assign(CF,{font:a.font,size:a.size,bold:a.bold,italic:a.italic,underline:a.underline,color:a.color});
+    syncFmtBar();
+  }
+}
+
+function removeAnn(id){
+  if(editId===id){editId=null;edit=null;}
+  const a=byId(id);if(!a)return;
+  pushUndo();
+  anns=anns.filter(x=>x.id!==id);
+  const aw=awOf(id);if(aw)aw.remove();
+  if(selId===id)selId=null;
+  resetNote();
+}
+
+/* ── UNDO / REDO ────────────────────────────────────────────────────── */
+// A snapshot is a shallow copy of each annotation: images (data URLs) stay shared
+// strings, so 200 history steps cost little memory.
+const snapshot=()=>anns.map(a=>({...a}));
+function pushUndo(s=snapshot()){
+  undoStack.push(s);if(undoStack.length>200)undoStack.shift();
+  redoStack=[];dirty=true;updUndo();
+}
+function restore(s){
+  anns=s;selId=null;editId=null;edit=null;
+  pages.forEach(p=>{if(p.al)p.al.innerHTML='';});
+  anns.forEach(mkAnn);
+  nid=Math.max(nid,...anns.map(a=>a.id+1));
+  dirty=true;updUndo();
+}
+function undo(){commitEdit();if(!undoStack.length)return;redoStack.push(snapshot());restore(undoStack.pop());}
+function redo(){commitEdit();if(!redoStack.length)return;undoStack.push(snapshot());restore(redoStack.pop());}
+function updUndo(){$('bundo').disabled=!undoStack.length;$('bredo').disabled=!redoStack.length;}
+
+/* ── KEYBOARD ───────────────────────────────────────────────────────── */
+document.addEventListener('keydown',e=>{
+  if($('es').style.display==='none')return;
+  const tag=e.target.tagName;
+  if(tag==='INPUT'||tag==='SELECT'||tag==='TEXTAREA'||editId!==null)return;
+  const k=e.key,ctrl=e.ctrlKey||e.metaKey;
+  if(ctrl&&k.toLowerCase()==='z'&&!e.shiftKey){e.preventDefault();undo();return;}
+  if(ctrl&&(k.toLowerCase()==='y'||(k.toLowerCase()==='z'&&e.shiftKey))){e.preventDefault();redo();return;}
+  if(ctrl&&k.toLowerCase()==='s'){e.preventDefault();dl();return;}
+  if(k==='Escape'){
+    if($('sig-modal').style.display!=='none'){closeSig();return;}
+    if(mode==='place')setMode('text');else select(null);
+    $('sym-panel').style.display='none';return;
+  }
+  if(selId===null)return;
+  const a=byId(selId);if(!a)return;
+  if(k==='Delete'||k==='Backspace'){e.preventDefault();removeAnn(a.id);return;}
+  if(k==='Enter'&&a.type==='text'){e.preventDefault();startEdit(a.id);return;}
+  const step=(e.shiftKey?10:1)/Z;
+  const mv={ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,-step],ArrowDown:[0,step]}[k];
+  if(mv){e.preventDefault();pushUndo();a.x+=mv[0];a.y+=mv[1];placeAw(awOf(a.id),a);}
+});
+window.addEventListener('beforeunload',e=>{if(dirty&&anns.length){e.preventDefault();e.returnValue='';}});
+
+/* ── MODES ──────────────────────────────────────────────────────────── */
+function setMode(m){
+  mode=m;
+  if(m!=='place')placeData=null;
+  $('ph').style.display='none';
+  $('pa').classList.toggle('placing',m==='place');
+  ['bt','bs','bsym','bi'].forEach(id=>$(id).classList.remove('on'));
+  if(m==='text')$('bt').classList.add('on');
+}
+function startPlace(data,icon,txt,btn){
+  commitEdit();select(null);
+  placeData=data;setMode('place');
+  $(btn).classList.add('on');
+  $('ph-icon').className='ti ti-'+icon;$('ph-txt').textContent=txt;
+  $('ph').style.display='flex';
+}
+function place(pi,x,y){
+  const d=placeData;if(!d)return;
+  pushUndo();
+  const a={id:nid++,type:d.type,pi,du:d.du,w:d.w,h:d.h,x:x-d.w/2,y:y-d.h/2,rot:0};
+  anns.push(a);mkAnn(a);
+  setMode('text');select(a.id);
+}
+
+/* ── SYMBOLS ────────────────────────────────────────────────────────── */
+function toggleSymPanel(){
+  const p=$('sym-panel');
+  if(p.style.display!=='block'){
+    const r=$('bsym').getBoundingClientRect();
+    p.style.left=Math.min(r.left,window.innerWidth-240)+'px';
+    p.style.top=(r.bottom+4)+'px';p.style.display='block';
+  }else p.style.display='none';
+}
+document.addEventListener('pointerdown',e=>{
+  const p=$('sym-panel');
+  if(p.style.display==='block'&&!e.target.closest('#sym-panel')&&!e.target.closest('#bsym'))p.style.display='none';
+});
+// Symbols are placed as images: the standard PDF fonts cannot store ✓ ★ → and the like.
+function pickSym(ch){
+  const sz=192,c=document.createElement('canvas');c.width=sz;c.height=sz;
+  const ctx=c.getContext('2d');
+  ctx.font=Math.round(sz*0.72)+'px "Segoe UI Symbol","Segoe UI","Apple Symbols","Noto Sans Symbols 2","Noto Sans",Arial,sans-serif';
+  ctx.fillStyle=CF.color;ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(ch,sz/2,sz/2);
+  $('sym-panel').style.display='none';
+  startPlace({type:'symbol',du:c.toDataURL('image/png'),w:22,h:22},'triangle-square-circle',t('placeSym'),'bsym');
+}
+
+/* ── SIGNATURE ──────────────────────────────────────────────────────── */
+const sc=$('sc');let sctx=null,sigDown=false,lx=0,ly=0;
+// The pad is sized to its on-screen box times devicePixelRatio when opened, so the
+// stroke is sharp on high-density screens.
+function openSig(){
+  commitEdit();
+  $('sig-modal').style.display='flex';
+  const dpr=window.devicePixelRatio||1,r=sc.getBoundingClientRect();
+  sc.width=Math.round(r.width*dpr);sc.height=Math.round(r.height*dpr);
+  sctx=sc.getContext('2d');sctx.setTransform(dpr,0,0,dpr,0,0);
+  sctx.strokeStyle='#1f1e1b';sctx.lineWidth=2.2;sctx.lineCap='round';sctx.lineJoin='round';
+}
+function closeSig(){$('sig-modal').style.display='none';}
+function clearSig(){sctx.save();sctx.setTransform(1,0,0,1,0,0);sctx.clearRect(0,0,sc.width,sc.height);sctx.restore();}
+const spt=e=>{const r=sc.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];};
+sc.addEventListener('pointerdown',e=>{sigDown=true;sc.setPointerCapture(e.pointerId);[lx,ly]=spt(e);
+  sctx.beginPath();sctx.arc(lx,ly,sctx.lineWidth/2,0,Math.PI*2);sctx.fillStyle=sctx.strokeStyle;sctx.fill();});
+sc.addEventListener('pointermove',e=>{
+  if(!sigDown)return;
+  // Coalesced events keep fast pen and finger strokes smooth.
+  const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+  for(const ce of (evs.length?evs:[e])){
+    const[x,y]=spt(ce);
+    sctx.beginPath();sctx.moveTo(lx,ly);sctx.lineTo(x,y);sctx.stroke();lx=x;ly=y;
+  }
+});
+['pointerup','pointercancel'].forEach(ev=>sc.addEventListener(ev,()=>sigDown=false));
+function okSig(){
+  const tr=trimCanvas(sc);if(!tr){toast(t('drawFirst'));return;}
+  closeSig();
+  const dpr=window.devicePixelRatio||1;
+  const w=Math.min(tr.w/dpr,170)/OLD_SCALE,h=w*tr.h/tr.w;   // at most ~113 pt wide
+  startPlace({type:'signature',du:tr.du,w,h},'signature',t('placeSig'),'bs');
+}
+// Crops the drawing to its ink plus a 6-pixel margin; returns null if the pad is empty.
+function trimCanvas(c){
+  const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+  let x0=c.width,y0=c.height,x1=-1,y1=-1;
+  for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)
+    if(d[(y*c.width+x)*4+3]>8){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
+  if(x1<0)return null;
+  const p=6,X=Math.max(0,x0-p),Y=Math.max(0,y0-p),W=Math.min(c.width,x1+p+1)-X,H=Math.min(c.height,y1+p+1)-Y;
+  const o=document.createElement('canvas');o.width=W;o.height=H;
+  o.getContext('2d').drawImage(c,X,Y,W,H,0,0,W,H);
+  return{du:o.toDataURL('image/png'),w:W,h:H};
+}
+
+/* ── IMAGES ─────────────────────────────────────────────────────────── */
+$('ii').onchange=e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
   const r=new FileReader();
-  r.onload=ev=>{const du=ev.target.result,im=new Image();im.onload=()=>{imgDU=du;imgPW=im.naturalWidth;imgPH=im.naturalHeight;placing=true;mode='image';showHint('photo',t('placeImg'),'bi')};im.src=du};
+  r.onload=ev=>{
+    const du=ev.target.result,im=new Image();
+    im.onload=()=>{
+      const nw=im.naturalWidth||200,nh=im.naturalHeight||200;
+      const w=Math.min(nw,240)/OLD_SCALE,h=w*nh/nw;   // at most 160 pt wide
+      startPlace({type:'image',du,w,h},'photo',t('placeImg'),'bi');
+    };
+    im.onerror=()=>toast(t('badImage'));
+    im.src=du;
+  };
   r.readAsDataURL(f);
 };
-function placeImg(pi,x,y){
-  const isSym=mode==='symbol';
-  const W=isSym?32:Math.min(imgPW,240),H=isSym?32:Math.round(imgPH*W/imgPW);
-  anns.push({id:nid++,type:isSym?'symbol':'image',pi,x:x-W/2,y:y-H/2,du:imgDU,w:W,h:H,rotation:0});
-  mkAnn(anns[anns.length-1]);placing=false;setMode('text');
+
+/* ── TEXT MEASUREMENT ───────────────────────────────────────────────
+   Measured with the same engine that draws the box on screen: width, height and
+   baseline position (the zero-height "probe" span sits exactly on the baseline).
+   Measured at 100px and scaled, to avoid the rounding of small font sizes.
+   Result in page units. */
+function measureText(a){
+  const m=$('measurer'),REF=100;
+  m.style.fontFamily=FONTS[a.font]||FONTS.sans;
+  m.style.fontSize=REF+'px';
+  m.style.fontWeight=a.bold?'bold':'normal';
+  m.style.fontStyle=a.italic?'italic':'normal';
+  m.querySelector('.mt').textContent=a.text;
+  const k=a.size/REF;
+  return{w:m.offsetWidth*k,h:m.offsetHeight*k,base:m.querySelector('.probe').offsetTop*k};
 }
 
-// ── SYMBOL ──────────────────────────────────────────────────────
-function pickSym(char){
-  const sz=80,c=document.createElement('canvas');c.width=sz;c.height=sz;
-  const ctx=c.getContext('2d');
-  ctx.font=sz*0.72+'px "Segoe UI","Apple Color Emoji","Noto Sans",Arial,sans-serif';
-  ctx.fillStyle=currentColor;ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.fillText(char,sz/2,sz/2);
-  imgDU=c.toDataURL('image/png');imgPW=sz;imgPH=sz;
-  document.getElementById('sym-panel').style.display='none';
-  placing=true;mode='symbol';showHint('triangle-square-circle',t('placeSym'),'bsym');
-}
-
-// ── HELPERS ─────────────────────────────────────────────────────
+/* ── EXPORT ─────────────────────────────────────────────────────────── */
+// pdf-lib embeds only JPG and PNG: other formats are redrawn on a canvas as PNG.
 function toEmbed(du){
-  if(du.startsWith('data:image/jpeg')||du.startsWith('data:image/jpg'))
+  if(/^data:image\/jpe?g/i.test(du))
     return Promise.resolve({bytes:Uint8Array.from(atob(du.split(',')[1]),c=>c.charCodeAt(0)),t:'jpg'});
+  if(/^data:image\/png/i.test(du))
+    return Promise.resolve({bytes:Uint8Array.from(atob(du.split(',')[1]),c=>c.charCodeAt(0)),t:'png'});
   return new Promise((res,rej)=>{
     const img=new Image();
-    img.onload=()=>{const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext('2d').drawImage(img,0,0);res({bytes:Uint8Array.from(atob(c.toDataURL('image/png').split(',')[1]),c=>c.charCodeAt(0)),t:'png'})};
+    img.onload=()=>{
+      const c=document.createElement('canvas');c.width=img.naturalWidth||512;c.height=img.naturalHeight||512;
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      res({bytes:Uint8Array.from(atob(c.toDataURL('image/png').split(',')[1]),ch=>ch.charCodeAt(0)),t:'png'});
+    };
     img.onerror=rej;img.src=du;
   });
 }
-function h2r(hex){const n=parseInt((hex||'#1e1b4b').replace('#',''),16);return{r:(n>>16&255)/255,g:(n>>8&255)/255,b:(n&255)/255}}
-
-function getFontKey(a){
-  const {StandardFonts:F}=PDFLib;
-  const fam=(a.fontFamily||'').toLowerCase();
-  const b=!!a.bold,i=!!a.italic;
-  if(fam.includes('times')||fam.includes('georgia')||fam.includes('garamond')){
-    if(b&&i)return F.TimesRomanBoldItalic;if(b)return F.TimesRomanBold;if(i)return F.TimesRomanItalic;return F.TimesRoman;
+function h2r(hex){const n=parseInt((hex||'#000000').replace('#',''),16);return PDFLib.rgb((n>>16&255)/255,(n>>8&255)/255,(n&255)/255);}
+function stdFont(a){
+  const F=PDFLib.StandardFonts,b=!!a.bold,i=!!a.italic;
+  if(a.font==='serif')return b&&i?F.TimesRomanBoldItalic:b?F.TimesRomanBold:i?F.TimesRomanItalic:F.TimesRoman;
+  if(a.font==='mono')return b&&i?F.CourierBoldOblique:b?F.CourierBold:i?F.CourierOblique:F.Courier;
+  return b&&i?F.HelveticaBoldOblique:b?F.HelveticaBold:i?F.HelveticaOblique:F.Helvetica;
+}
+// The standard PDF fonts only cover WinAnsi: other characters become "?" and are
+// reported, instead of the whole download failing.
+function sanitize(text,font,bad){
+  let out='';
+  for(const ch of text){
+    try{font.encodeText(ch);out+=ch;}catch(_){out+='?';bad.add(ch);}
   }
-  if(fam.includes('courier')){
-    if(b&&i)return F.CourierBoldOblique;if(b)return F.CourierBold;if(i)return F.CourierOblique;return F.Courier;
-  }
-  if(b&&i)return F.HelveticaBoldOblique;if(b)return F.HelveticaBold;if(i)return F.HelveticaOblique;return F.Helvetica;
+  return out;
 }
 
-// ── DOWNLOAD ────────────────────────────────────────────────────
+/** Writes all annotations onto a copy of the original PDF.
+ *  Returns {bytes, bad}: the bytes of the new PDF and the set of characters replaced
+ *  with "?". Throws if pdf-lib cannot read the file (for example, an encrypted one). */
+async function buildPdf(){
+  const{PDFDocument,degrees}=PDFLib;
+  const doc=await PDFDocument.load(pdfBytes);
+  const pp=doc.getPages(),fonts={},imgs=new Map(),bad=new Set();
+  const getFont=async k=>fonts[k]||(fonts[k]=await doc.embedFont(k));
+  for(const a of anns){
+    const vp=pages[a.pi].vp1,pg=pp[a.pi];
+    const th=(a.rot||0)*Math.PI/180,c=Math.cos(th),s=Math.sin(th);
+    const box=a.type==='text'?measureText(a):{w:a.w,h:a.h};
+    const cx=a.x+box.w/2,cy=a.y+box.h/2;
+    // Same rotation as CSS: around the box centre, clockwise (y points down).
+    const rotP=(px,py)=>{const dx=px-cx,dy=py-cy;return[cx+dx*c-dy*s,cy+dx*s+dy*c];};
+    const toPdf=(px,py)=>vp.convertToPdfPoint(px,py);
+    // Angle in PDF space: convert the rotated box's "rightward" direction. This also
+    // covers pages with /Rotate without a special case.
+    const angAt=(px,py)=>{const p0=toPdf(px,py),p1=toPdf(px+c,py+s);return Math.atan2(p1[1]-p0[1],p1[0]-p0[0])*180/Math.PI;};
+    if(a.type==='text'){
+      if(!a.text.trim())continue;
+      const font=await getFont(stdFont(a));
+      const txt=sanitize(a.text,font,bad);
+      const[ox,oy]=rotP(a.x,a.y+box.base);           // origin = start of the baseline
+      const[X,Y]=toPdf(ox,oy),ang=angAt(ox,oy),col=h2r(a.color);
+      pg.drawText(txt,{x:X,y:Y,size:a.size,font,color:col,rotate:degrees(ang)});
+      if(a.underline){                                // pdf-lib has no underline option: draw the line
+        // Line centre ≈ CSS offset 0.08em + half thickness 0.03em (see the .tx rule),
+        // plus ~0.01em for the browser's pixel rounding, measured side by side.
+        const off=a.size*0.12,tw=font.widthOfTextAtSize(txt,a.size);
+        const[u0x,u0y]=rotP(a.x,a.y+box.base+off),[u1x,u1y]=rotP(a.x+tw,a.y+box.base+off);
+        const P0=toPdf(u0x,u0y),P1=toPdf(u1x,u1y);
+        pg.drawLine({start:{x:P0[0],y:P0[1]},end:{x:P1[0],y:P1[1]},thickness:Math.max(0.4,a.size*0.06),color:col});
+      }
+    }else{
+      let emb=imgs.get(a.du);                         // the same image is embedded once
+      if(!emb){
+        const{bytes,t:kind}=await toEmbed(a.du);
+        emb=kind==='jpg'?await doc.embedJpg(bytes):await doc.embedPng(bytes);
+        imgs.set(a.du,emb);
+      }
+      const[bx,by]=rotP(a.x,a.y+a.h);                 // pdf-lib rotates around the bottom-left corner
+      const[X,Y]=toPdf(bx,by);
+      pg.drawImage(emb,{x:X,y:Y,width:a.w,height:a.h,rotate:degrees(angAt(bx,by))});
+    }
+  }
+  return{bytes:await doc.save(),bad};
+}
+
 async function dl(){
   if(!pdfBytes){alert(t('openFirst'));return;}
-  sp(1);
+  commitEdit();
+  busy(true);
   try{
-    const{PDFDocument,rgb,degrees}=PDFLib;
-    const doc=await PDFDocument.load(pdfBytes);
-    const pages=doc.getPages();
-    const fontCache={};
-    const getFont=async k=>{if(!fontCache[k])fontCache[k]=await doc.embedFont(k);return fontCache[k]};
-
-    for(const a of anns){
-      const pg=pages[a.pi];const{height:pH}=pg.getSize();
-      const rot=a.rotation||0;
-      if(a.type==='text'&&a.text.trim()){
-        const c=h2r(a.color);
-        const fs=Math.round((a.fontSize||18)/SC);
-        const font=await getFont(getFontKey(a));
-        pg.drawText(a.text,{
-          x:a.x/SC, y:pH-a.y/SC, size:fs, font,
-          color:rgb(c.r,c.g,c.b),
-          rotate:degrees(-rot),
-          ...(a.underline?{underline:true}:{})
-        });
-      }else if(a.type==='signature'||a.type==='image'||a.type==='symbol'){
-        const{bytes,t:kind}=await toEmbed(a.du);
-        const emb=kind==='jpg'?await doc.embedJpg(bytes):await doc.embedPng(bytes);
-        const wp=a.w/SC,hp=a.h/SC,cx=a.x/SC+wp/2,cy=pH-a.y/SC-hp/2;
-        const θ=-rot*Math.PI/180,cosT=Math.cos(θ),sinT=Math.sin(θ);
-        pg.drawImage(emb,{
-          x:cx-wp/2*cosT+hp/2*sinT, y:cy-wp/2*sinT-hp/2*cosT,
-          width:wp, height:hp, rotate:degrees(-rot)
-        });
-      }
-    }
-    const out=await doc.save();
+    const{bytes,bad}=await buildPdf();
     const lnk=document.createElement('a');
-    lnk.href=URL.createObjectURL(new Blob([out],{type:'application/pdf'}));
-    lnk.download=(document.getElementById('fn').textContent.replace(/\.pdf$/i,'')||t('docName'))+t('suffix')+'.pdf';
-    lnk.click();
-  }catch(e){alert(t('error')+e.message);console.error(e);}
-  sp(0);
+    lnk.href=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+    lnk.download=(fileName.replace(/\.pdf$/i,'')||t('docName'))+t('suffix')+'.pdf';
+    document.body.appendChild(lnk);lnk.click();lnk.remove();
+    setTimeout(()=>URL.revokeObjectURL(lnk.href),10000);
+    dirty=false;
+    if(bad.size)toast(t('badChars').replace('{c}',[...bad].join(' ')),6000);
+  }catch(e){
+    const msg=/encrypt/i.test(e.message)?t('encrypted'):e.message;
+    alert(t('saveError')+msg);console.error(e);
+  }
+  busy(false);
 }
-function sp(v){document.getElementById('spinner').style.display=v?'flex':'none'}
+
+/* ── MISC ───────────────────────────────────────────────────────────── */
+function busy(v){$('spinner').style.display=v?'flex':'none';}
+let toastT=0;
+function toast(msg,ms=2500){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),ms);}
 </script>
 </body>
 </html>
